@@ -94,7 +94,7 @@ async function fetchRecentNewsArticles(): Promise<NewsItem[]> {
 
   const cutoffMs = Date.now() - FORTY_EIGHT_HOURS_MS;
   const rows = (await response.json()) as FirestoreRunQueryRow[];
-  const bySlug = new Map<string, NewsItem>();
+  const bySlug = new Map<string, NewsItem & { ms: number }>();
 
   for (const row of rows) {
     const fields = row.document?.fields;
@@ -117,20 +117,28 @@ async function fetchRecentNewsArticles(): Promise<NewsItem[]> {
     }
 
     const parsed = new Date(rawDate);
-    if (Number.isNaN(parsed.getTime()) || parsed.getTime() < cutoffMs) {
+    if (Number.isNaN(parsed.getTime())) {
       continue;
     }
 
     const publishedAt = parsed.toISOString();
     const existing = bySlug.get(slug);
     if (!existing || publishedAt > existing.publishedAt) {
-      bySlug.set(slug, { slug, title, publishedAt });
+      bySlug.set(slug, { slug, title, publishedAt, ms: parsed.getTime() });
     }
   }
 
-  return Array.from(bySlug.values())
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
-    .slice(0, 1000);
+  const allSorted = Array.from(bySlug.values()).sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt)
+  );
+  const recent = allSorted.filter((item) => item.ms >= cutoffMs);
+  const selected = recent.length > 0 ? recent : allSorted.slice(0, 10);
+
+  return selected.slice(0, 1000).map(({ slug, title, publishedAt }) => ({
+    slug,
+    title,
+    publishedAt,
+  }));
 }
 
 export default async function handler(req: ApiRequest, res: ApiResponse): Promise<void> {
