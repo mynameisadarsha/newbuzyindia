@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ExternalLink, LogOut, Pencil, Plus, Trash2 } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import { useAuth } from '../contexts/AuthContext';
-import { MEDIA_PRESETS } from '../assets/media';
+import { MEDIA_PRESETS, resolveCoverImage } from '../assets/media';
 import {
   createArticle,
   deleteArticle,
@@ -69,6 +69,7 @@ export default function StudioPage() {
   const [slugTouched, setSlugTouched] = useState(false);
   const [saving, setSaving] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [previewFailed, setPreviewFailed] = useState(false);
 
   const loadNewsroomData = useCallback(async () => {
     setLoading(true);
@@ -114,6 +115,7 @@ export default function StudioPage() {
     setEditingId(null);
     setSlugTouched(false);
     setForm(createEmptyForm());
+    setPreviewFailed(false);
     setErrorMessage('');
     setStatusMessage('');
     setTab('composer');
@@ -128,7 +130,7 @@ export default function StudioPage() {
       excerpt: article.excerpt,
       content: article.content,
       category: article.category,
-      coverImage: article.coverImage,
+      coverImage: resolveCoverImage(article.coverImage),
       coverCaption: article.coverCaption,
       authorName: article.authorName,
       authorRole: article.authorRole,
@@ -138,6 +140,7 @@ export default function StudioPage() {
       isFeatured: article.isFeatured,
       publishedDateLabel: article.publishedDateLabel,
     });
+    setPreviewFailed(false);
     setErrorMessage('');
     setStatusMessage('');
     setTab('composer');
@@ -468,14 +471,29 @@ export default function StudioPage() {
                     {articles.map((art) => (
                       <tr key={art.id} className="hover:bg-[#faf9f6]/60">
                         <td className="py-3.5 px-4 max-w-sm">
-                          <Link
-                            to={`/article/${art.slug}`}
-                            className="font-serif font-semibold text-[#141413] hover:text-[#1e3a8a] inline-flex items-center gap-1.5"
-                          >
-                            <span className="line-clamp-1">{art.title}</span>
-                            <ExternalLink size={12} className="shrink-0 text-[#6f6b64]" />
-                          </Link>
-                          <p className="text-xs text-[#6f6b64] truncate mt-0.5">{art.authorName}</p>
+                          <div className="flex items-center gap-3">
+                            <img
+                              src={resolveCoverImage(art.coverImage) || MEDIA_PRESETS[0].src}
+                              alt=""
+                              referrerPolicy="no-referrer"
+                              onError={(e) => {
+                                e.currentTarget.style.visibility = 'hidden';
+                              }}
+                              className="w-14 h-10 object-cover rounded border border-[#e5e2dc] bg-[#edeae3] shrink-0"
+                            />
+                            <div className="min-w-0">
+                              <Link
+                                to={`/article/${art.slug}`}
+                                className="font-serif font-semibold text-[#141413] hover:text-[#1e3a8a] inline-flex items-center gap-1.5"
+                              >
+                                <span className="line-clamp-1">{art.title}</span>
+                                <ExternalLink size={12} className="shrink-0 text-[#6f6b64]" />
+                              </Link>
+                              <p className="text-xs text-[#6f6b64] truncate mt-0.5">
+                                {art.publishedDateLabel}
+                              </p>
+                            </div>
+                          </div>
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap text-xs font-medium">
                           <span className={CATEGORY_META[art.category].accentTextClass}>
@@ -768,39 +786,97 @@ export default function StudioPage() {
                     />
                   </div>
 
+                  {/* Live Cover Photo Preview */}
                   <div>
-                    <label htmlFor="art-image-preset" className="block text-xs font-semibold text-[#141413] mb-1">
-                      Photo Library Preset
-                    </label>
-                    <select
-                      id="art-image-preset"
-                      value={MEDIA_PRESETS.some((p) => p.src === form.coverImage) ? form.coverImage : ''}
-                      onChange={(e) => {
-                        if (e.target.value) setForm((prev) => ({ ...prev, coverImage: e.target.value }));
-                      }}
-                      className="w-full px-3 py-2 border border-[#d6d2c9] rounded-md text-xs bg-white"
-                    >
-                      <option value="">Custom HTTPS URL</option>
-                      {MEDIA_PRESETS.map((p) => (
-                        <option key={p.id} value={p.src}>
-                          {p.label}
-                        </option>
-                      ))}
-                    </select>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <span className="text-xs font-semibold text-[#141413]">Cover Photo Preview</span>
+                      {form.coverImage && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setForm((prev) => ({ ...prev, coverImage: '' }));
+                            setPreviewFailed(false);
+                          }}
+                          className="text-[11px] font-medium text-[#b91c1c] hover:underline cursor-pointer"
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </div>
+                    <div className="aspect-[16/9] rounded-md overflow-hidden border border-[#d6d2c9] bg-[#edeae3] flex items-center justify-center">
+                      {form.coverImage && !previewFailed ? (
+                        <img
+                          src={resolveCoverImage(form.coverImage)}
+                          alt="Cover preview"
+                          referrerPolicy="no-referrer"
+                          onError={() => setPreviewFailed(true)}
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <p className="text-xs text-[#6f6b64] px-4 text-center">
+                          {previewFailed
+                            ? 'Image URL could not load. Use a direct https:// image link or pick a photo below.'
+                            : 'No cover photo selected'}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Visual Photo Gallery Picker */}
+                  <div>
+                    <p className="text-xs font-semibold text-[#141413] mb-2">
+                      Choose from Photo Library
+                    </p>
+                    <div className="grid grid-cols-3 gap-2">
+                      {MEDIA_PRESETS.map((p) => {
+                        const isSelected = resolveCoverImage(form.coverImage) === p.src;
+                        return (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => {
+                              setForm((prev) => ({ ...prev, coverImage: p.src }));
+                              setPreviewFailed(false);
+                            }}
+                            title={p.label}
+                            className={`group relative rounded overflow-hidden border-2 transition-all cursor-pointer text-left ${
+                              isSelected
+                                ? 'border-[#1e3a8a] ring-2 ring-[#1e3a8a]/20'
+                                : 'border-[#e5e2dc] hover:border-[#8a867e]'
+                            }`}
+                          >
+                            <img
+                              src={p.src}
+                              alt={p.label}
+                              className="w-full h-14 object-cover"
+                            />
+                            <span className="block px-1 py-0.5 text-[10px] leading-tight text-[#141413] bg-white truncate">
+                              {p.label}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
 
                   <div>
                     <label htmlFor="art-image-url" className="block text-xs font-semibold text-[#141413] mb-1">
-                      Cover Image URL
+                      Or Paste Custom Image URL (HTTPS)
                     </label>
                     <input
                       id="art-image-url"
                       type="text"
                       value={form.coverImage}
-                      onChange={(e) => setForm((prev) => ({ ...prev, coverImage: e.target.value }))}
-                      placeholder="https://..."
+                      onChange={(e) => {
+                        setForm((prev) => ({ ...prev, coverImage: e.target.value }));
+                        setPreviewFailed(false);
+                      }}
+                      placeholder="https://example.com/photo.jpg"
                       className="w-full px-3 py-2 border border-[#d6d2c9] rounded-md text-xs font-mono bg-white"
                     />
+                    <p className="text-[11px] text-[#6f6b64] mt-1">
+                      Paste a direct image link ending in .jpg, .png, or .webp, or click any photo above.
+                    </p>
                   </div>
 
                   <div>

@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Newspaper } from 'lucide-react';
+import { resolveCoverImage } from '../assets/media';
 import { CATEGORY_META, type ArticleRecord } from '../types/news';
 
 interface ArticleImageProps {
@@ -16,9 +17,14 @@ export function ArticleImage({
   aspectClass = 'aspect-[4/3]',
   className = '',
 }: ArticleImageProps) {
+  const resolvedSrc = resolveCoverImage(src);
   const [failed, setFailed] = useState(false);
 
-  if (!src || failed) {
+  useEffect(() => {
+    setFailed(false);
+  }, [resolvedSrc]);
+
+  if (!resolvedSrc || failed) {
     return (
       <div
         className={`${aspectClass} ${className} bg-gradient-to-br from-[#edeae3] to-[#dcd7cd] flex flex-col items-center justify-center p-6 text-center`}
@@ -32,7 +38,7 @@ export function ArticleImage({
   return (
     <div className={`${aspectClass} ${className} overflow-hidden bg-[#edeae3]`}>
       <img
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         referrerPolicy="no-referrer"
         onError={() => setFailed(true)}

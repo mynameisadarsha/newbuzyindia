@@ -212,4 +212,4 @@ export const FIELD_LIMITS = {
 } as const;
 
 export const ADMIN_EMAIL = 'mynameisadarsha@gmail.com';
-export const EDITION_VERSION = '2026-12-27-v3';
+export const EDITION_VERSION = '2026-12-27-v4';

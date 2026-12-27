@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { toAbsoluteImageUrl } from '../assets/media';
 import { PUBLICATION_INFO, ROUTE_SEO, SITE_URL } from '../data/seoRoutes';
 import type { ArticleRecord } from '../types/news';
 
@@ -48,6 +49,12 @@ export default function SeoHead({ path, title, description, article }: SeoHeadPr
     upsertMeta('name', 'twitter:description', finalDesc);
     upsertLink('canonical', canonicalUrl);
 
+    const articleImageUrl = article ? toAbsoluteImageUrl(article.coverImage, SITE_URL) : '';
+    if (articleImageUrl) {
+      upsertMeta('property', 'og:image', articleImageUrl);
+      upsertMeta('name', 'twitter:image', articleImageUrl);
+    }
+
     const graph: Record<string, unknown>[] = [
       {
         '@type': 'NewsMediaOrganization',
@@ -64,6 +71,7 @@ export default function SeoHead({ path, title, description, article }: SeoHeadPr
         headline: article.title,
         description: article.excerpt,
         articleSection: article.category,
+        ...(articleImageUrl ? { image: [articleImageUrl] } : {}),
         datePublished: new Date(article.createdAtMs).toISOString(),
         dateModified: new Date(article.updatedAtMs).toISOString(),
         author: {
