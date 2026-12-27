@@ -1,145 +1,96 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { DEDICATED_SERVICES } from '../data/servicesData';
+import { ALL_CATEGORIES, CATEGORY_META } from '../types/news';
+
+const TOP_DESKS = ['current', 'financial', 'politics', 'lifestyle', 'travel'] as const;
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
-
-  const handleSectionLink = (sectionId: string) => {
-    setMobileOpen(false);
-    if (location.pathname === '/') {
-      const el = document.getElementById(sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-    }
-    navigate(`/#${sectionId}`);
-    setTimeout(() => {
-      const el = document.getElementById(sectionId);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
-  };
 
   return (
-    <header className="sticky top-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <header className="sticky top-0 w-full z-50 bg-[#faf9f6]/95 backdrop-blur-md border-b border-[#e5e2dc]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Single text element wordmark */}
+        {/* Zone 1: Single text element broadsheet wordmark */}
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className="text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-900"
+          className="font-serif text-2xl font-bold tracking-tight text-[#141413] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1e3a8a]"
         >
-          Buzy<span className="text-orange-600">India</span>
+          Buzy<span className="text-[#1e3a8a]">India</span>
         </Link>
 
-        {/* Zone 2: 5 concise single-line navigation links */}
-        <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Main navigation">
-          <button
-            type="button"
-            onClick={() => handleSectionLink('services')}
-            className="hover:text-slate-900 hover:underline underline-offset-4 decoration-slate-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            All Services
-          </button>
-          <Link
-            to="/gst-registration-bangalore"
-            className={`hover:text-slate-900 hover:underline underline-offset-4 decoration-slate-300 transition-colors whitespace-nowrap shrink-0 ${
-              location.pathname === '/gst-registration-bangalore' ? 'text-blue-900 font-semibold underline decoration-orange-600' : ''
-            }`}
-          >
-            GST Registration
-          </Link>
-          <Link
-            to="/gst-return-filing-bangalore"
-            className={`hover:text-slate-900 hover:underline underline-offset-4 decoration-slate-300 transition-colors whitespace-nowrap shrink-0 ${
-              location.pathname === '/gst-return-filing-bangalore' ? 'text-blue-900 font-semibold underline decoration-orange-600' : ''
-            }`}
-          >
-            GST Filing
-          </Link>
-          <Link
-            to="/trade-license-bangalore"
-            className={`hover:text-slate-900 hover:underline underline-offset-4 decoration-slate-300 transition-colors whitespace-nowrap shrink-0 ${
-              location.pathname === '/trade-license-bangalore' ? 'text-blue-900 font-semibold underline decoration-orange-600' : ''
-            }`}
-          >
-            Trade License
-          </Link>
-          <button
-            type="button"
-            onClick={() => handleSectionLink('contact')}
-            className="hover:text-slate-900 hover:underline underline-offset-4 decoration-slate-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Contact
-          </button>
+        {/* Zone 2: 5 concise single-line nav links */}
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#52524e]" aria-label="Primary sections">
+          {TOP_DESKS.map((cat) => {
+            const href = `/category/${cat}`;
+            const active = location.pathname === href;
+            return (
+              <Link
+                key={cat}
+                to={href}
+                className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#141413] hover:underline underline-offset-4 decoration-[#d6d2c9] ${
+                  active ? 'text-[#141413] font-semibold underline decoration-[#1e3a8a]' : ''
+                }`}
+              >
+                {CATEGORY_META[cat].shortLabel}
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Zone 3: 1 primary CTA + mobile drawer toggle */}
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => handleSectionLink('contact')}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-blue-900 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-900"
-          >
-            Book Consultation
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
-        </div>
+        {/* Mobile drawer toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md border border-[#d6d2c9] text-[#141413] hover:bg-white cursor-pointer shrink-0"
+          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
       </div>
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-slate-200 bg-white max-h-[80vh] overflow-y-auto">
+        <div className="md:hidden border-t border-[#e5e2dc] bg-[#faf9f6] max-h-[80vh] overflow-y-auto">
           <div className="px-4 py-5 space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-center justify-between border-b border-[#e5e2dc] pb-3">
               <Link
                 to="/"
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-semibold text-slate-900"
+                className="text-sm font-semibold text-[#141413]"
               >
-                Home Overview
+                Front Page
               </Link>
-              <button
-                type="button"
-                onClick={() => handleSectionLink('contact')}
-                className="px-4 py-2 text-xs font-semibold text-white bg-blue-900 rounded-lg"
-              >
-                Book Consultation
-              </button>
             </div>
 
-            <div>
-              <p className="text-xs font-semibold text-slate-500 mb-2">Bengaluru Service Pages</p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                {DEDICATED_SERVICES.map((service) => (
-                  <Link
-                    key={service.slug}
-                    to={service.slug}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm border transition-colors ${
-                      location.pathname === service.slug
-                        ? 'bg-blue-50 border-blue-200 text-blue-900 font-semibold'
-                        : 'border-slate-100 text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-                    <span>{service.shortTitle}</span>
-                    <span className="font-mono text-xs text-orange-600 font-semibold">{service.priceBadge}</span>
-                  </Link>
-                ))}
-              </div>
+            <div className="grid grid-cols-2 gap-2">
+              {ALL_CATEGORIES.map((cat) => (
+                <Link
+                  key={cat}
+                  to={`/category/${cat}`}
+                  onClick={() => setMobileOpen(false)}
+                  className={`px-3 py-2.5 text-sm rounded-md border transition-colors ${
+                    location.pathname === `/category/${cat}`
+                      ? 'bg-white border-[#1e3a8a] text-[#1e3a8a] font-semibold'
+                      : 'border-[#e5e2dc] text-[#141413] hover:bg-white'
+                  }`}
+                >
+                  {CATEGORY_META[cat].shortLabel}
+                </Link>
+              ))}
+            </div>
+
+            <div className="pt-2 border-t border-[#e5e2dc]">
+              <Link
+                to="/saved"
+                onClick={() => setMobileOpen(false)}
+                className="block py-2 text-sm font-medium text-[#52524e] hover:text-[#141413]"
+              >
+                Saved Reading List
+              </Link>
             </div>
           </div>
         </div>

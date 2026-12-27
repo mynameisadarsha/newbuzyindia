@@ -1,10 +1,14 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, useLocation, useRoutes } from 'react-router-dom';
+import { AuthProvider } from './contexts/AuthContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import HomePage from './pages/HomePage';
-import ServiceSeoPage from './pages/ServiceSeoPage';
-import { DEDICATED_SERVICES } from './data/servicesData';
+import CategoryPage from './pages/CategoryPage';
+import ArticlePage from './pages/ArticlePage';
+import StudioPage from './pages/StudioPage';
+import SavedPage from './pages/SavedPage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -26,25 +30,29 @@ function ScrollToTop() {
 function AppRoutes() {
   return useRoutes([
     { path: '/', element: <HomePage /> },
-    ...DEDICATED_SERVICES.map((service) => ({
-      path: service.slug,
-      element: <ServiceSeoPage service={service} />,
-    })),
+    { path: '/category/:category', element: <CategoryPage /> },
+    { path: '/article/:slug', element: <ArticlePage /> },
+    { path: '/studio', element: <StudioPage /> },
+    { path: '/saved', element: <SavedPage /> },
     { path: '*', element: <Navigate to="/" replace /> },
   ]);
 }
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
-        <Navbar />
-        <main className="flex-1">
-          <AppRoutes />
-        </main>
-        <Footer />
-      </div>
-    </BrowserRouter>
+    <ErrorBoundary>
+      <AuthProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <div className="min-h-screen flex flex-col bg-[#faf9f6] text-[#141413]">
+            <Navbar />
+            <main className="flex-1">
+              <AppRoutes />
+            </main>
+            <Footer />
+          </div>
+        </BrowserRouter>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }

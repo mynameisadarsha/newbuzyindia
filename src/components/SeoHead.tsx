@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
-import { BUSINESS_CONTACT, ROUTE_SEO, SITE_URL } from '../data/seoRoutes';
-import { ServiceFaq } from '../data/servicesData';
+import { PUBLICATION_INFO, ROUTE_SEO, SITE_URL } from '../data/seoRoutes';
+import type { ArticleRecord } from '../types/news';
 
 interface SeoHeadProps {
   path: string;
-  faqs?: ServiceFaq[];
+  title?: string;
+  description?: string;
+  article?: ArticleRecord;
 }
 
 function upsertMeta(attrName: 'name' | 'property', attrValue: string, content: string) {
@@ -27,108 +29,64 @@ function upsertLink(rel: string, href: string) {
   link.setAttribute('href', href);
 }
 
-export default function SeoHead({ path, faqs }: SeoHeadProps) {
+export default function SeoHead({ path, title, description, article }: SeoHeadProps) {
   useEffect(() => {
-    const meta = ROUTE_SEO[path] ?? ROUTE_SEO['/'];
-    const canonicalUrl = `${SITE_URL}${meta.path === '/' ? '' : meta.path}`;
+    const routeMeta = ROUTE_SEO[path] ?? ROUTE_SEO['/'];
+    const finalTitle = title || routeMeta.title;
+    const finalDesc = description || routeMeta.description;
+    const canonicalUrl = `${SITE_URL}${path === '/' ? '' : path}`;
 
-    document.title = meta.title;
-    upsertMeta('name', 'description', meta.description);
-    upsertMeta('name', 'keywords', meta.keywords);
-    upsertMeta('property', 'og:type', 'website');
-    upsertMeta('property', 'og:title', meta.title);
-    upsertMeta('property', 'og:description', meta.description);
+    document.title = finalTitle;
+    upsertMeta('name', 'description', finalDesc);
+    upsertMeta('property', 'og:type', article ? 'article' : 'website');
+    upsertMeta('property', 'og:title', finalTitle);
+    upsertMeta('property', 'og:description', finalDesc);
     upsertMeta('property', 'og:url', canonicalUrl);
-    upsertMeta('property', 'og:site_name', BUSINESS_CONTACT.name);
+    upsertMeta('property', 'og:site_name', PUBLICATION_INFO.name);
     upsertMeta('name', 'twitter:card', 'summary_large_image');
-    upsertMeta('name', 'twitter:title', meta.title);
-    upsertMeta('name', 'twitter:description', meta.description);
+    upsertMeta('name', 'twitter:title', finalTitle);
+    upsertMeta('name', 'twitter:description', finalDesc);
     upsertLink('canonical', canonicalUrl);
 
     const graph: Record<string, unknown>[] = [
       {
-        '@type': 'LocalBusiness',
-        '@id': `${SITE_URL}/#localbusiness`,
-        name: BUSINESS_CONTACT.name,
-        description: meta.description,
+        '@type': 'NewsMediaOrganization',
+        '@id': `${SITE_URL}/#organization`,
+        name: PUBLICATION_INFO.name,
         url: SITE_URL,
-        telephone: `+91-${BUSINESS_CONTACT.phone}`,
-        email: BUSINESS_CONTACT.email,
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: 'Whitefield',
-          addressLocality: 'Bengaluru',
-          addressRegion: 'KA',
-          postalCode: BUSINESS_CONTACT.postalCode,
-          addressCountry: 'IN',
-        },
-        areaServed: [
-          { '@type': 'City', name: 'Bengaluru' },
-          { '@type': 'City', name: 'Bangalore' },
-        ],
-        openingHours: 'Mo-Sa 09:00-19:00',
-        priceRange: '₹300 - ₹1,999',
-      },
-      {
-        '@type': 'Service',
-        name: meta.serviceName,
-        description: meta.description,
-        provider: { '@id': `${SITE_URL}/#localbusiness` },
-        areaServed: {
-          '@type': 'City',
-          name: 'Bengaluru',
-        },
-        ...(meta.priceNumeric
-          ? {
-              offers: {
-                '@type': 'Offer',
-                price: meta.priceNumeric,
-                priceCurrency: 'INR',
-                availability: 'https://schema.org/InStock',
-              },
-            }
-          : {}),
+        description: PUBLICATION_INFO.tagline,
       },
     ];
 
-    if (meta.path !== '/') {
+    if (article) {
       graph.push({
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: SITE_URL,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: meta.serviceName,
-            item: canonicalUrl,
-          },
-        ],
+        '@type': 'NewsArticle',
+        headline: article.title,
+        description: article.excerpt,
+        articleSection: article.category,
+        datePublished: new Date(article.createdAtMs).toISOString(),
+        dateModified: new Date(article.updatedAtMs).toISOString(),
+        author: {
+          '@type': 'Person',
+          name: article.authorName,
+        },
+        publisher: {
+          '@id': `${SITE_URL}/#organization`,
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+      });
+    } else if (path.startsWith('/category/')) {
+      graph.push({
+        '@type': 'CollectionPage',
+        name: finalTitle,
+        description: finalDesc,
+        url: canonicalUrl,
+        isPartOf: { '@id': `${SITE_URL}/#organization` },
       });
     }
-
-    if (faqs && faqs.length > 0) {
-      graph.push({
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.answer,
-          },
-        })),
-      });
-    }
-
-    const schemaPayload = {
-      '@context': 'https://schema.org',
-      '@graph': graph,
-    };
 
     let script = document.getElementById('buzyindia-jsonld') as HTMLScriptElement | null;
     if (!script) {
@@ -137,8 +95,11 @@ export default function SeoHead({ path, faqs }: SeoHeadProps) {
       script.type = 'application/ld+json';
       document.head.appendChild(script);
     }
-    script.textContent = JSON.stringify(schemaPayload);
-  }, [path, faqs]);
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': graph,
+    });
+  }, [path, title, description, article]);
 
   return null;
 }

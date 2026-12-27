@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
-import { ALL_SEO_ROUTES, BUSINESS_CONTACT, SITE_URL } from './src/data/seoRoutes';
+import { ALL_SEO_ROUTES, PUBLICATION_INFO, SITE_URL } from './src/data/seoRoutes';
 
 function escapeHtml(str: string): string {
   return str
@@ -27,35 +27,18 @@ function seoStaticRoutePages(): Plugin {
         const canonicalUrl = `${SITE_URL}${route.path === '/' ? '' : route.path}`;
         const schema = {
           '@context': 'https://schema.org',
-          '@type': 'Service',
-          name: route.serviceName,
+          '@type': route.path === '/' ? 'NewsMediaOrganization' : 'CollectionPage',
+          name: route.title,
           description: route.description,
-          areaServed: { '@type': 'City', name: 'Bengaluru' },
-          provider: {
-            '@type': 'LocalBusiness',
-            name: BUSINESS_CONTACT.name,
-            telephone: `+91-${BUSINESS_CONTACT.phone}`,
-            address: {
-              '@type': 'PostalAddress',
-              streetAddress: 'Whitefield',
-              addressLocality: 'Bengaluru',
-              addressRegion: 'KA',
-              postalCode: BUSINESS_CONTACT.postalCode,
-              addressCountry: 'IN',
-            },
+          url: canonicalUrl,
+          publisher: {
+            '@type': 'NewsMediaOrganization',
+            name: PUBLICATION_INFO.name,
+            url: SITE_URL,
           },
-          ...(route.priceNumeric
-            ? {
-                offers: {
-                  '@type': 'Offer',
-                  price: route.priceNumeric,
-                  priceCurrency: 'INR',
-                },
-              }
-            : {}),
         };
 
-        let html = baseHtml
+        const html = baseHtml
           .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(route.title)}</title>`)
           .replace(
             /<meta\s+name="description"[\s\S]*?\/>/,
@@ -89,9 +72,11 @@ function seoStaticRoutePages(): Plugin {
         if (route.path === '/') {
           fs.writeFileSync(indexHtmlPath, html, 'utf-8');
         } else {
-          const routeDir = path.join(distDir, route.path.replace(/^\//, ''));
+          const slug = route.path.replace(/^\//, '');
+          const routeDir = path.join(distDir, slug);
           fs.mkdirSync(routeDir, { recursive: true });
           fs.writeFileSync(path.join(routeDir, 'index.html'), html, 'utf-8');
+          fs.writeFileSync(path.join(distDir, `${slug}.html`), html, 'utf-8');
         }
       }
     },
