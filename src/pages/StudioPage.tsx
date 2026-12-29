@@ -190,7 +190,13 @@ export default function StudioPage() {
       setStatusMessage(`Synced all ${count} latest stories across 11 desks and cleaned up legacy entries.`);
       await loadNewsroomData();
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : 'Failed to sync the latest edition.');
+      const raw = err instanceof Error ? err.message : 'Failed to sync the latest edition.';
+      try {
+        const parsed = JSON.parse(raw);
+        setErrorMessage(parsed.error || raw);
+      } catch {
+        setErrorMessage(raw);
+      }
     } finally {
       setSeeding(false);
     }

@@ -318,33 +318,59 @@ export async function syncLatestLiveEdition(): Promise<number> {
   if (!uid) throw new Error('Admin sign-in required.');
   const path = 'articles';
   try {
+    // Load existing article IDs once so updates preserve immutable createdAt & authorId fields
+    const existingSnap = await getDocs(collection(db, 'articles'));
+    const existingIds = new Set(existingSnap.docs.map((d) => d.id));
+
     const batch = writeBatch(db);
-    // Clean up legacy v1 breaking-news seed docs
+    // Clean up legacy v1 breaking-news seed docs if they exist
     for (const legacyId of LEGACY_SEED_IDS) {
-      batch.delete(doc(db, 'articles', legacyId));
+      if (existingIds.has(legacyId)) {
+        batch.delete(doc(db, 'articles', legacyId));
+      }
     }
-    // Publish all 22 latest edition articles across all 11 desks
+    // Create missing articles or update existing ones across all 11 desks
     for (const item of SEED_ARTICLES) {
       const ref = doc(db, 'articles', item.id);
-      batch.set(ref, {
-        slug: item.slug,
-        title: item.title,
-        excerpt: item.excerpt,
-        content: item.content,
-        category: item.category,
-        coverImage: item.coverImage,
-        coverCaption: item.coverCaption,
-        authorName: item.authorName,
-        authorRole: item.authorRole,
-        authorId: uid,
-        readTimeMinutes: item.readTimeMinutes,
-        status: item.status,
-        isTrending: item.isTrending,
-        isFeatured: item.isFeatured,
-        publishedDateLabel: item.publishedDateLabel,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      });
+      if (existingIds.has(item.id)) {
+        batch.update(ref, {
+          slug: item.slug,
+          title: item.title,
+          excerpt: item.excerpt,
+          content: item.content,
+          category: item.category,
+          coverImage: item.coverImage,
+          coverCaption: item.coverCaption,
+          authorName: item.authorName,
+          authorRole: item.authorRole,
+          readTimeMinutes: item.readTimeMinutes,
+          status: item.status,
+          isTrending: item.isTrending,
+          isFeatured: item.isFeatured,
+          publishedDateLabel: item.publishedDateLabel,
+          updatedAt: serverTimestamp(),
+        });
+      } else {
+        batch.set(ref, {
+          slug: item.slug,
+          title: item.title,
+          excerpt: item.excerpt,
+          content: item.content,
+          category: item.category,
+          coverImage: item.coverImage,
+          coverCaption: item.coverCaption,
+          authorName: item.authorName,
+          authorRole: item.authorRole,
+          authorId: uid,
+          readTimeMinutes: item.readTimeMinutes,
+          status: item.status,
+          isTrending: item.isTrending,
+          isFeatured: item.isFeatured,
+          publishedDateLabel: item.publishedDateLabel,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        });
+      }
     }
     batch.set(doc(db, 'meta', 'newsroom'), {
       starterSeeded: true,

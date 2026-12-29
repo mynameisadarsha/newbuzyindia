@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { BrowserRouter, Navigate, useLocation, useRoutes } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -27,6 +27,39 @@ function ScrollToTop() {
   return null;
 }
 
+const GA_MEASUREMENT_ID = 'G-NNJ6QZM76Y';
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+function AnalyticsTracker() {
+  const { pathname, search } = useLocation();
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'page_view', {
+          send_to: GA_MEASUREMENT_ID,
+          page_path: pathname + search,
+          page_location: window.location.href,
+          page_title: document.title,
+        });
+      }
+    }, 100);
+    return () => window.clearTimeout(timer);
+  }, [pathname, search]);
+
+  return null;
+}
+
 function AppRoutes() {
   return useRoutes([
     { path: '/', element: <HomePage /> },
@@ -44,6 +77,7 @@ export default function App() {
       <AuthProvider>
         <BrowserRouter>
           <ScrollToTop />
+          <AnalyticsTracker />
           <div className="min-h-screen flex flex-col bg-[#faf9f6] text-[#141413]">
             <Navbar />
             <main className="flex-1">
