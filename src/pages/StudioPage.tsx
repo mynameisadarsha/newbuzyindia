@@ -4,6 +4,7 @@ import { ExternalLink, LogOut, Pencil, Plus, Trash2 } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import { useAuth } from '../contexts/AuthContext';
 import { MEDIA_PRESETS, resolveCoverImage } from '../assets/media';
+import { SEED_ARTICLES } from '../data/seedArticles';
 import {
   createArticle,
   deleteArticle,
@@ -382,10 +383,10 @@ export default function StudioPage() {
           <div className="mb-8 bg-white border border-[#1e3a8a]/30 rounded-lg p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <h2 className="font-serif text-lg font-bold text-[#141413] mb-1">
-                Sync Latest 23-Story Edition into Firestore
+                Sync Latest {SEED_ARTICLES.length}-Story Edition into Firestore
               </h2>
               <p className="text-sm text-[#52524e]">
-                Removes legacy breaking news items and publishes 23 latest December 2026 articles across Current Affairs, Financial, Politics, World, Sports, Lifestyle, Entertainment, Food, Health, Travel, and Blog.
+                Publishes the latest December 31, 2026 stories alongside your archive across all 11 desks (Current Affairs, Financial, Politics, World, Sports, Lifestyle, Entertainment, Food, Health, Travel, and Blog).
               </p>
             </div>
             <button
@@ -394,7 +395,7 @@ export default function StudioPage() {
               disabled={seeding}
               className="px-5 py-2.5 bg-[#141413] hover:bg-[#292524] disabled:opacity-60 text-white text-sm font-semibold rounded-md whitespace-nowrap cursor-pointer shrink-0"
             >
-              {seeding ? 'Syncing...' : 'Sync Latest 23-Story Edition'}
+              {seeding ? 'Syncing...' : `Sync Latest ${SEED_ARTICLES.length}-Story Edition`}
             </button>
           </div>
         )}
@@ -450,7 +451,7 @@ export default function StudioPage() {
               <div className="p-12 text-center">
                 <p className="font-serif text-xl font-bold text-[#141413] mb-2">No database articles yet</p>
                 <p className="text-sm text-[#52524e] mb-5">
-                  Compose your first story or sync the latest 23-story edition above.
+                  Compose your first story or sync the latest {SEED_ARTICLES.length}-story edition above.
                 </p>
                 <button
                   type="button"

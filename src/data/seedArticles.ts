@@ -15,6 +15,305 @@ export const LEGACY_SEED_IDS = [
 ];
 
 export const SEED_ARTICLES: ArticleRecord[] = [
+  // === 31 DEC 2026 YEAR-END EDITION (11 — 1 per desk) ===
+  {
+    id: 'cur-jk-avalanche-relief-2026',
+    slug: 'bandipora-avalanches-pm-relief-iaf-supplies-dec-2026',
+    title: 'Severe Winter Avalanches Hit J&K’s Bandipora; PM Announces Relief as IAF Drops Supplies',
+    excerpt:
+      'Deadly avalanches in Jammu & Kashmir and heavy snow alerts in Himachal’s Lahaul-Spiti prompted emergency air-drops and PMNRF aid on New Year’s Eve.',
+    content: `Emergency teams and the Indian Air Force stepped up winter relief operations across northern India on December 31 after deadly avalanches struck the Bandipora district of Jammu and Kashmir alongside severe snowfall alerts in neighboring hill states.
+
+Prime Minister Narendra Modi expressed deep anguish over the loss of lives in the Bandipora avalanches and announced ex-gratia assistance of ₹2 lakh from the Prime Minister’s National Relief Fund (PMNRF) for the next of kin of each deceased victim, along with ₹50,000 for those injured.
+
+With highway corridors blocked by fresh snow in Himachal Pradesh’s Lahaul-Spiti under red alerts, Indian Air Force aircraft carried out supply drops to isolated pockets across Kashmir and Ladakh.
+
+Meanwhile, authorities in major metropolitan centers prepared for heavy New Year’s Eve crowds, with Delhi Metro extending last-train services until 1 AM to ensure safe late-night dispersal.`,
+    category: 'current',
+    coverImage: NEWS_MEDIA.travelScenic,
+    coverCaption: 'Winter weather disruptions prompted emergency relief operations across high-altitude Himalayan districts.',
+    authorName: 'BuzyIndia Editorial Desk',
+    authorRole: 'National Affairs Desk',
+    authorId: 'buzyindia-editorial',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: true,
+    isFeatured: true,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: 1798720000000,
+    updatedAtMs: 1798720000000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'fin-sensex-nifty-2026-close',
+    slug: 'sensex-rebounds-703-points-dec-31-2026-year-end-wrap',
+    title: 'Sensex Jumps 703 Points on Year-End Rebound, Yet 2026 Ends Decade-Long Winning Streak',
+    excerpt:
+      'Benchmarks rallied on December 31 to close at 82,249 and 25,310, though full-year declines of over 3% snapped a streak dating back to 2015.',
+    content: `Indian equity benchmarks closed the final trading session of 2026 on a firm note, snapping a two-day slide as value buying lifted banking, metal, auto, and IT heavyweights on December 31.
+
+The BSE Sensex climbed 702.77 points, or 0.86 percent, to finish the year at 82,249.19, while the Nifty 50 gained 231.25 points, or 0.92 percent, to settle at 25,309.90. Gains followed a sharp December 30 pullback driven by global cues and caution over U.S. Federal Reserve rate expectations.
+
+Despite the late bounce, calendar year 2026 ended in negative territory—with the Sensex down roughly 3.48 percent and the Nifty lower by about 3.13 percent—bringing an end to Indian equities’ decade-long streak of consecutive annual gains stretching back to 2015.
+
+In its December 30 Financial Stability Report, the Reserve Bank of India noted that domestic banks remain resilient with gross NPAs at a multi-decade low of 1.6 percent as of September 2026, while flagging the need to monitor rising household debt, gold loan stress, and AI-era cyber risks.`,
+    category: 'financial',
+    coverImage: NEWS_MEDIA.financialMarkets,
+    coverCaption: 'Value buying across banking and metal counters lifted benchmarks on the final trading day of 2026.',
+    authorName: 'BuzyIndia Editorial Desk',
+    authorRole: 'Markets & Economy Desk',
+    authorId: 'buzyindia-editorial',
+    readTimeMinutes: 4,
+    status: 'published',
+    isTrending: true,
+    isFeatured: false,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: 1798719000000,
+    updatedAtMs: 1798719000000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'pol-delimitation-commission-row-2026',
+    slug: 'opposition-objects-cec-inclusion-delimitation-commission-2026',
+    title: 'Opposition Criticises Inclusion of CEC in Newly Constituted Delimitation Commission',
+    excerpt:
+      'Following a Law Ministry notification naming Justice Satish Chandra Sharma (Retd) as chair, Congress leaders questioned the neutrality of the redrawing panel.',
+    content: `A fresh political debate erupted in New Delhi on December 30–31 after the Ministry of Law and Justice notified a newly constituted Delimitation Commission chaired by retired Supreme Court judge Justice Satish Chandra Sharma.
+
+Opposition leaders sharply objected to the inclusion of Chief Election Commissioner Gyanesh Kumar as an ex officio member of the commission tasked with reviewing constituency boundaries under the Delimitation Act.
+
+Congress President Mallikarjun Kharge and Leader of Opposition in the Lok Sabha Rahul Gandhi argued that placing the head of the Election Commission inside the panel raises concerns about institutional independence during future boundary revisions.
+
+Separately, regional parties urged External Affairs Minister S. Jaishankar to pursue swift diplomatic repatriation for Indian fishermen apprehended by Sri Lankan authorities in separate December 30 incidents.`,
+    category: 'politics',
+    coverImage: NEWS_MEDIA.indiaParliament,
+    coverCaption: 'Institutional independence and electoral boundary reviews dominate year-end political debate.',
+    authorName: 'BuzyIndia Editorial Desk',
+    authorRole: 'Political Desk',
+    authorId: 'buzyindia-editorial',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: 1798718000000,
+    updatedAtMs: 1798718000000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'wld-ukraine-pow-swap-un-transition-2026',
+    slug: 'russia-ukraine-350-prisoner-swap-un-guterres-exit-dec-2026',
+    title: 'Russia and Ukraine Swap 350 Prisoners Each Ahead of New Year Truce as Guterres Exits UN',
+    excerpt:
+      'The major detainee exchange took place hours before a temporary two-day ceasefire, closing a dramatic year marked by leadership shifts at the United Nations.',
+    content: `Russia and Ukraine completed a major prisoner-of-war swap on December 30–31, exchanging 350 detainees each just hours before a scheduled two-day temporary New Year ceasefire took effect.
+
+The exchange offered a brief humanitarian pause following heavy aerial strikes that damaged infrastructure and caused civilian casualties in Kyiv and other regions earlier in the week.
+
+At United Nations headquarters in New York, Secretary-General António Guterres formally concluded his ten-year tenure on December 30, with Catherine Pollard stepping in as caretaker head amid Security Council deadlocks over a permanent successor.
+
+Elsewhere in global diplomacy, the United States completed its formal withdrawal from UNESCO, leaving behind unpaid dues exceeding $757 million, while Canadian and U.S. officials traded calls pressing for de-escalation following military strikes in Havana.`,
+    category: 'world',
+    coverImage: NEWS_MEDIA.leadSummit,
+    coverCaption: 'Multilateral diplomacy enters 2027 facing major transitions at the United Nations and beyond.',
+    authorName: 'BuzyIndia Editorial Desk',
+    authorRole: 'World Affairs Desk',
+    authorId: 'buzyindia-editorial',
+    readTimeMinutes: 4,
+    status: 'published',
+    isTrending: true,
+    isFeatured: false,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: 1798717000000,
+    updatedAtMs: 1798717000000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'spt-ishan-abhishek-t20i-2026-records',
+    slug: 'ishan-kishan-abhishek-sharma-top-2026-t20i-run-charts',
+    title: 'Ishan Kishan and Abhishek Sharma Finish 2026 Atop Global T20I Run Charts',
+    excerpt:
+      'India dominated white-ball records in 2026 even as the women’s side concluded a 2-1 T20I series loss in South Africa ahead of February’s Champions Trophy.',
+    content: `Indian batters closed out 2026 firmly atop men’s international T20 cricket, led by Ishan Kishan’s record-breaking calendar year haul of 1,358 runs across 40 innings—surpassing the previous Full Member mark of 1,326 runs set in 2021.
+
+Right behind him, Abhishek Sharma finished second worldwide with 1,209 T20I runs at an astonishing strike rate of 204.91, striking 91 sixes for the highest annual total by a Full Member batter. Overall, five Indian batters ranked among the year’s top seven run-scorers.
+
+In women’s cricket, India fell 2-1 in their T20I series against South Africa on December 30 after posting 134/7 in Potchefstroom—key preparation ahead of the inaugural ICC Women’s Champions Trophy hosted in India in February 2027.
+
+Attention now shifts directly to 2027’s opening fixtures, with Zimbabwe’s white-ball tour of India beginning January 3 at Eden Gardens in Kolkata.`,
+    category: 'sports',
+    coverImage: NEWS_MEDIA.sportsStadium,
+    coverCaption: 'India’s white-ball firepower capped a historic statistical year heading into 2027 fixtures.',
+    authorName: 'BuzyIndia Editorial Desk',
+    authorRole: 'Sports Desk',
+    authorId: 'buzyindia-editorial',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: 1798716500000,
+    updatedAtMs: 1798716500000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'lif-independent-craft-2027',
+    slug: 'indian-fashion-lifestyle-turn-to-independent-craft-2027',
+    title: 'Beyond Viral Collabs: Why Indian Lifestyle and Design Favor Independent Craft Entering 2027',
+    excerpt:
+      'Designers and readers alike are pushing back against gimmick collaborations in favor of native textiles, quiet interiors, and slower everyday habits.',
+    content: `As 2026 winds down, a quiet reset is underway across India’s fashion studios, home design circles, and cultural calendars: exhaustion with hyper-viral brand collaborations and performative aesthetic trends.
+
+Independent labels working directly with indigenous weaves, handloom clusters, and natural materials are gaining stronger word-of-mouth support from buyers tired of logo-heavy drops engineered strictly for social feeds.
+
+The same preference shows up in daily living—less cluttered homes, fewer impulsive online purchases, and renewed appreciation for durable craftsmanship meant to age gracefully over years rather than weeks.`,
+    category: 'lifestyle',
+    coverImage: NEWS_MEDIA.lifestyleLiving,
+    coverCaption: 'Smaller craft-led studios and understated interiors define India’s design mood for 2027.',
+    authorName: 'BuzyIndia Editorial Desk',
+    authorRole: 'Lifestyle Desk',
+    authorId: 'buzyindia-editorial',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: 1798716000000,
+    updatedAtMs: 1798716000000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'ent-bollywood-ott-2026-review',
+    slug: 'bollywood-franchises-and-regional-ott-shift-2026-year-end',
+    title: 'Spectacle Meets Fatigue: What 2026’s Box Office and Streaming Boom Mean for 2027',
+    excerpt:
+      'While tentpole epics and sequels drew big theatrical numbers, Indian audiences increasingly split watchlists across regional hits and tighter OTT dramas.',
+    content: `Hindi cinema closed 2026 balancing commercial scale with creative scrutiny. Franchise sequels, mythological epics, and star-led tentpoles drove major box office headlines, yet critics noted growing viewer fatigue around predictable formulas.
+
+At the same time, streaming platforms underscored how decentralized Indian entertainment has become. Tamil, Telugu, Malayalam, and Punjabi releases captured nationwide audiences alongside taut courtroom series, crime thrillers, and unscripted comedy formats.
+
+Heading into 2027, filmmakers face a clear takeaway: spectacle opens weekends, but original writing keeps audiences talking long after the credits roll.`,
+    category: 'entertainment',
+    coverImage: NEWS_MEDIA.entertainmentCinema,
+    coverCaption: 'Original storytelling and regional cinema reshaped Indian watchlists across 2026.',
+    authorName: 'BuzyIndia Editorial Desk',
+    authorRole: 'Entertainment Desk',
+    authorId: 'buzyindia-editorial',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: 1798715800000,
+    updatedAtMs: 1798715800000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'fod-himalayan-makhana-trends-2026',
+    slug: 'india-food-trends-reject-gimmicks-himalayan-makhana-2027',
+    title: 'Chefs Call Time on Food Gimmicks as Himalayan Menus and Makhana Lead Indian Kitchens',
+    excerpt:
+      'Diners are leaving behind smoke-filled cocktails and forced truffle oil, embracing ingredient-first Northeast dishes, millets, and everyday foxnuts.',
+    content: `Ask chefs and food writers across India what deserves to stay behind in 2026, and the answer is surprisingly united: truffle oil poured over classic dishes, theatrical smoke clouds, and awkward “protein-ified” versions of traditional snacks.
+
+Taking their place on menus heading into 2027 are hyper-regional plates built on honest local sourcing—particularly elevated Himalayan and Northeast Indian cuisines highlighting fermented broths, wild herbs, and seasonal produce.
+
+At home, grocery baskets tell a parallel story. Roasted makhana (foxnuts) has firmly overtaken conventional fried chips in urban pantries, joined by everyday millets such as ragi, bajra, and jowar.`,
+    category: 'food',
+    coverImage: NEWS_MEDIA.foodCulinary,
+    coverCaption: 'Ingredient-led regional dishes and traditional grains anchor India’s year-end dining table.',
+    authorName: 'BuzyIndia Editorial Desk',
+    authorRole: 'Food Desk',
+    authorId: 'buzyindia-editorial',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: 1798715500000,
+    updatedAtMs: 1798715500000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'hlt-cancer-drug-cap-wellness-2027',
+    slug: 'anti-cancer-drug-margin-cap-preventive-health-2027',
+    title: 'Anti-Cancer Drug Margins Capped at 30% as Preventive Wellness Gains Ground for 2027',
+    excerpt:
+      'Lower oncology trade margins ease costs for families while personalized sleep, gut health, and doctor-guided nutrition replace generic health fads.',
+    content: `Policy changes and everyday habits aligned around affordability and prevention as 2026 drew to a close, led by trade margin rationalization capping anti-cancer drug margins at 30 percent to ease financial pressure on patients and caregivers.
+
+On the consumer side, clinicians report steady growth in routine blood screenings, structured sleep hygiene, and gut-health nutrition—moving well past one-size-fits-all detoxes toward measurable, long-term health maintenance.
+
+Entering 2027, health literacy in India is increasingly practical: consistent walking, strength training, balanced regional diets, and earlier diagnosis of chronic conditions.`,
+    category: 'health',
+    coverImage: NEWS_MEDIA.healthWellness,
+    coverCaption: 'Affordable care and evidence-based preventive routines lead India’s 2027 health priorities.',
+    authorName: 'BuzyIndia Editorial Desk',
+    authorRole: 'Health Desk',
+    authorId: 'buzyindia-editorial',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: 1798715200000,
+    updatedAtMs: 1798715200000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'trv-wellness-silent-retreats-2027',
+    slug: 'wellness-travel-silent-retreats-digital-detox-india-2027',
+    title: 'Silent Retreats and ‘Gymcations’ Replace New Year Party Trips Across India Entering 2027',
+    excerpt:
+      'Searches for wellness travel jumped 1,600% as Indian travelers trade noisy countdown crowds for off-grid nature breaks in Rishikesh, Kerala, and Mulshi.',
+    content: `Instead of crowded club countdowns, thousands of Indian travelers are ringing in 2027 with quieter, restorative breaks designed to reset mind and body after a demanding year.
+
+Search trend data heading into New Year 2027 highlights a massive 1,600 percent surge in queries for “wellness travel India,” alongside a 950 percent rise in fitness-focused trips and a 150 percent jump in interest for silent retreats.
+
+Short three-to-four-day micro-holidays are leading bookings, allowing busy professionals to unplug at limited-Wi-Fi eco-stays in Mulshi, Dehradun, Rishikesh, and traditional Ayurvedic centers in Kerala without taking extended leave.`,
+    category: 'travel',
+    coverImage: NEWS_MEDIA.travelScenic,
+    coverCaption: 'Quiet nature retreats and short wellness escapes lead India’s New Year 2027 travel bookings.',
+    authorName: 'BuzyIndia Editorial Desk',
+    authorRole: 'Travel Desk',
+    authorId: 'buzyindia-editorial',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: 1798715000000,
+    updatedAtMs: 1798715000000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'blg-closing-2026-ledger',
+    slug: 'closing-the-2026-ledger-calm-news-entering-2027',
+    title: 'Closing the 2026 Ledger: Quiet Lessons From a Fast, Noisy Year',
+    excerpt:
+      'As BuzyIndia steps into 2027 across 11 desks, a brief note on why clear facts, privacy, and unhurried reading matter more than ever.',
+    content: `Every December 31 invites a familiar rush of highlight reels, hot takes, and bold predictions. Yet looking back across 2026, the stories that lingered longest were rarely the loudest ones.
+
+They were the reminders that institutions matter, that human privacy deserves respect even for public figures, that markets reward patience over panic, and that everyday choices—how we eat, travel, rest, and pay attention—shape a life far more than whatever trends for twelve hours.
+
+Entering 2027, our promise at BuzyIndia stays simple: clear reporting across all 11 desks, fewer distractions, and calm pages built to respect your time.`,
+    category: 'blog',
+    coverImage: NEWS_MEDIA.editorialBlog,
+    coverCaption: 'Looking ahead to 2027 with calm, factual daily reporting across 11 desks.',
+    authorName: 'BuzyIndia Editorial Desk',
+    authorRole: 'Editorial Note',
+    authorId: 'buzyindia-editorial',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: 1798714800000,
+    updatedAtMs: 1798714800000,
+    isSeedPreview: true,
+  },
+
+  // === EARLIER ARCHIVE (23 stories — 25–27 Dec 2026) ===
   // CURRENT AFFAIRS (2)
   {
     id: 'cur-chief-secretaries-2026',
@@ -37,8 +336,8 @@ Alongside domestic execution, briefing panels explored how India’s recently ne
     authorId: 'buzyindia-editorial',
     readTimeMinutes: 4,
     status: 'published',
-    isTrending: true,
-    isFeatured: true,
+    isTrending: false,
+    isFeatured: false,
     publishedDateLabel: '27 Dec 2026',
     createdAtMs: 1798362000000,
     updatedAtMs: 1798362000000,
