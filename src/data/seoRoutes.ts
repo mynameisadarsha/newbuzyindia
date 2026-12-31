@@ -38,6 +38,18 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     description: 'Your personal reading list of bookmarked news reports and blog essays on BuzyIndia.',
     keywords: 'saved articles, reading list, BuzyIndia',
   },
+  '/privacy-policy': {
+    path: '/privacy-policy',
+    title: 'Privacy Policy | BuzyIndia',
+    description: 'How BuzyIndia handles cookies, analytics, newsletter subscriptions, and optional Google Sign-In data.',
+    keywords: 'BuzyIndia privacy policy, data protection, cookies',
+  },
+  '/terms-of-service': {
+    path: '/terms-of-service',
+    title: 'Terms of Service | BuzyIndia',
+    description: 'Terms of use, editorial disclaimers, intellectual property, and acceptable use policies for BuzyIndia.',
+    keywords: 'BuzyIndia terms of service, terms and conditions',
+  },
 };
 
 for (const cat of ALL_CATEGORIES) {

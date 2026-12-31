@@ -178,6 +178,18 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     urls.push(lines.join('\n'));
   }
 
+  for (const legalPath of ['/privacy-policy', '/terms-of-service']) {
+    urls.push(
+      [
+        '  <url>',
+        `    <loc>${escapeXml(`${SITE_URL}${legalPath}`)}</loc>`,
+        '    <changefreq>monthly</changefreq>',
+        '    <priority>0.3</priority>',
+        '  </url>',
+      ].join('\n')
+    );
+  }
+
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

@@ -9,6 +9,8 @@ import CategoryPage from './pages/CategoryPage';
 import ArticlePage from './pages/ArticlePage';
 import StudioPage from './pages/StudioPage';
 import SavedPage from './pages/SavedPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsPage from './pages/TermsPage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -67,6 +69,8 @@ function AppRoutes() {
     { path: '/article/:slug', element: <ArticlePage /> },
     { path: '/studio', element: <StudioPage /> },
     { path: '/saved', element: <SavedPage /> },
+    { path: '/privacy-policy', element: <PrivacyPolicyPage /> },
+    { path: '/terms-of-service', element: <TermsPage /> },
     { path: '*', element: <Navigate to="/" replace /> },
   ]);
 }

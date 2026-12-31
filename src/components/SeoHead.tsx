@@ -81,6 +81,11 @@ export default function SeoHead({ path, title, description, article }: SeoHeadPr
         publisher: {
           '@id': `${SITE_URL}/#organization`,
         },
+        isPartOf: {
+          '@type': ['CreativeWork', 'Product'],
+          name: PUBLICATION_INFO.name,
+          productID: 'CAowkYDjCw:openaccess',
+        },
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': canonicalUrl,

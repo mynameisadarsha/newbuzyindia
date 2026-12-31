@@ -65,6 +65,16 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/privacy-policy" className="hover:text-[#141413] hover:underline underline-offset-4">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms-of-service" className="hover:text-[#141413] hover:underline underline-offset-4">
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
                 <a href={`mailto:${PUBLICATION_INFO.email}`} className="hover:text-[#141413] hover:underline underline-offset-4">
                   {PUBLICATION_INFO.email}
                 </a>
