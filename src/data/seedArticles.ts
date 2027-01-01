@@ -58,7 +58,67 @@ const JAN_1_2027 = new Date('2027-01-01T08:00:00+05:30').getTime();
 const HOUR = 60 * 60 * 1000;
 
 export const SEED_ARTICLES: ArticleRecord[] = [
-  // === 01 JAN 2027 FRESH EDITION (14 stories across all 11 desks) ===
+  // === 01 JAN 2027 FRESH EDITION (15 stories across all 11 desks) ===
+  {
+    id: 'fin-gst-december-2026-collection-2027',
+    slug: 'december-2026-gst-collection-2-16-lakh-crore-month-wise-data-2027',
+    title: 'December 2026 GST Collection Jumps 24% YoY to ₹2.16 Lakh Crore; 9-Month Tally Crosses ₹19.10 Lakh Crore',
+    excerpt:
+      'Provisional Finance Ministry data shows gross GST at ₹2,16,363 crore and net revenue at ₹1,74,568 crore in December 2026 — the sixth month this fiscal above ₹2 lakh crore.',
+    content: `India’s gross Goods and Services Tax (GST) collection climbed 24.0% year-on-year in December 2026 to ₹2,16,363 crore, compared with ₹1,74,550 crore in December 2025, according to provisional figures released by the Ministry of Finance on January 1, 2027.
+
+Gross domestic revenue rose 17.9% YoY to ₹1,44,476 crore, while import-related GST jumped 38.3% YoY to ₹71,887 crore. Total refunds surged 44.2% to ₹41,795 crore — comprising ₹26,791 crore in domestic refunds (+45.5%) and ₹15,003 crore in export-related refunds (+42.1%). After refunds, net GST collection stood at ₹1,74,568 crore, up 19.9% from ₹1,45,570 crore a year earlier.
+
+For the first nine months of FY 2026–27 (April–December 2026), cumulative gross GST revenue reached ₹19,10,478 crore — up 15.8% over the corresponding period last year. December marked the sixth month in the current financial year to cross the ₹2 lakh crore threshold.
+
+Month-wise gross GST collections across 2026:
+• January 2026: ₹1,93,384 crore (+6.2% YoY)
+• February 2026: ₹1,83,609 crore (+8.1% YoY)
+• March 2026: ₹2,00,064 crore (+8.8% YoY)
+• April 2026: ₹2,42,702 crore (+2.5% YoY)
+• May 2026: ₹1,94,184 crore (-3.4% YoY, adjusted baseline)
+• June 2026: ₹1,94,812 crore (+5.5% YoY)
+• July 2026: ₹2,11,205 crore (+7.9% YoY)
+• August 2026: ₹1,99,853 crore (+14.8% YoY)
+• September 2026: ₹2,03,521 crore (+14.7% YoY)
+• October 2026: ₹2,31,290 crore (+22.9% YoY)
+• November 2026: ₹2,16,548 crore (+27.2% YoY)
+• December 2026: ₹2,16,363 crore (+24.0% YoY)
+
+Component-wise split for December 2026 stood at CGST ₹40,290 crore, SGST ₹48,294 crore, and IGST ₹1,27,779 crore (including imports).
+
+Major state-wise domestic GST collections (pre-settlement, excluding import IGST):
+• Maharashtra: ₹31,427 crore (+8% YoY)
+• Karnataka: ₹14,507 crore (+21% YoY)
+• Haryana: ₹12,168 crore (+29% YoY)
+• Gujarat: ₹11,978 crore (+21% YoY)
+• Tamil Nadu: ₹10,377 crore (+6% YoY)
+• Uttar Pradesh: ₹9,505 crore (+31% YoY)
+• Delhi: ₹6,529 crore (+18% YoY)
+• Telangana: ₹6,006 crore (+33% YoY)
+• West Bengal: ₹5,447 crore (+14% YoY)
+• Odisha: ₹4,483 crore (+21% YoY)
+• Rajasthan: ₹4,252 crore (+12% YoY)
+• Madhya Pradesh: ₹3,877 crore (+40% YoY)
+• Kerala: ₹3,126 crore (+14% YoY)
+• Punjab: ₹2,723 crore (+45% YoY — highest % growth)
+
+Andhra Pradesh also recorded an 18% YoY jump in domestic collections. Full interactive month-wise and state-wise tables are live on the Finance desk.`,
+    category: 'financial',
+    coverImage: NEWS_MEDIA.financialMarkets,
+    coverCaption: 'View the full interactive month-wise GST table on the BuzyIndia Finance desk.',
+    authorName: 'BuzyIndia Markets Desk',
+    authorRole: 'Taxation & Economy',
+    authorId: 'seed',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: true,
+    isFeatured: false,
+    publishedDateLabel: '01 Jan 2027',
+    createdAtMs: JAN_1_2027 + 2 * HOUR,
+    updatedAtMs: JAN_1_2027 + 2 * HOUR,
+    isSeedPreview: true,
+  },
   {
     id: 'cur-sudarshan-chakra-gdp-2027',
     slug: 'defence-clears-sudarshan-chakra-mospi-gdp-back-series-2027',

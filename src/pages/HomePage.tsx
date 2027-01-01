@@ -204,7 +204,7 @@ export default function HomePage() {
               to="/category/financial"
               className="text-[#14532D] hover:underline underline-offset-4 whitespace-nowrap"
             >
-              Nifty, Sensex &amp; Gold Returns →
+              Nifty, Sensex, Gold &amp; GST →
             </Link>
             <Link
               to="/india-trends"

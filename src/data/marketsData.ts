@@ -230,3 +230,82 @@ export const PRECIOUS_METALS_DATA: MetalReturnCard[] = [
       'Silver swung far harder than gold—surging on EV, solar, and electronics demand through 2025 before enduring a sharp speculative flush in 2026. Domestic prices stabilized near ₹1.47–₹1.50 lakh/kg into year-end.',
   },
 ];
+
+export interface GstMonthRow {
+  month: string;
+  shortLabel: string;
+  fiscalYear: 'FY 2025–26' | 'FY 2026–27';
+  grossCrore: number;
+  yoyPct: number;
+  note?: string;
+}
+
+export const GST_DECEMBER_2026 = {
+  releaseDate: 'Provisional · Released 01 Jan 2027 (Ministry of Finance)',
+  monthLabel: 'December 2026',
+  grossTotal: '₹2,16,363 Cr',
+  grossYoY: '+24.0% YoY',
+  grossPrevYear: '₹1,74,550 Cr (Dec 2025)',
+  domesticGross: '₹1,44,476 Cr',
+  domesticYoY: '+17.9% YoY',
+  importGross: '₹71,887 Cr',
+  importYoY: '+38.3% YoY',
+  netTotal: '₹1,74,568 Cr',
+  netYoY: '+19.9% YoY',
+  netPrevYear: '₹1,45,570 Cr (Dec 2025)',
+  totalRefunds: '₹41,795 Cr',
+  refundsYoY: '+44.2% YoY',
+  domesticRefunds: '₹26,791 Cr (+45.5% YoY)',
+  exportRefunds: '₹15,003 Cr (+42.1% YoY)',
+  fyCumulativeGross: '₹19,10,478 Cr',
+  fyCumulativeYoY: '+15.8% YoY (Apr–Dec 2026)',
+  milestoneNote: '6th month in FY 2026–27 above ₹2 lakh crore',
+} as const;
+
+export const GST_MONTHLY_2026: GstMonthRow[] = [
+  { month: 'January 2026', shortLabel: 'Jan', fiscalYear: 'FY 2025–26', grossCrore: 193384, yoyPct: 6.2 },
+  { month: 'February 2026', shortLabel: 'Feb', fiscalYear: 'FY 2025–26', grossCrore: 183609, yoyPct: 8.1 },
+  { month: 'March 2026', shortLabel: 'Mar', fiscalYear: 'FY 2025–26', grossCrore: 200064, yoyPct: 8.8, note: 'Crossed ₹2L Cr' },
+  { month: 'April 2026', shortLabel: 'Apr', fiscalYear: 'FY 2026–27', grossCrore: 242702, yoyPct: 2.5, note: 'Year high' },
+  { month: 'May 2026', shortLabel: 'May', fiscalYear: 'FY 2026–27', grossCrore: 194184, yoyPct: -3.4, note: 'Adjusted baseline' },
+  { month: 'June 2026', shortLabel: 'Jun', fiscalYear: 'FY 2026–27', grossCrore: 194812, yoyPct: 5.5 },
+  { month: 'July 2026', shortLabel: 'Jul', fiscalYear: 'FY 2026–27', grossCrore: 211205, yoyPct: 7.9, note: 'Crossed ₹2L Cr' },
+  { month: 'August 2026', shortLabel: 'Aug', fiscalYear: 'FY 2026–27', grossCrore: 199853, yoyPct: 14.8 },
+  { month: 'September 2026', shortLabel: 'Sep', fiscalYear: 'FY 2026–27', grossCrore: 203521, yoyPct: 14.7, note: 'Crossed ₹2L Cr' },
+  { month: 'October 2026', shortLabel: 'Oct', fiscalYear: 'FY 2026–27', grossCrore: 231290, yoyPct: 22.9, note: 'Festive peak' },
+  { month: 'November 2026', shortLabel: 'Nov', fiscalYear: 'FY 2026–27', grossCrore: 216548, yoyPct: 27.2, note: 'Crossed ₹2L Cr' },
+  { month: 'December 2026', shortLabel: 'Dec', fiscalYear: 'FY 2026–27', grossCrore: 216363, yoyPct: 24.0, note: 'Latest release' },
+];
+
+export const GST_DEC_2026_COMPONENTS = [
+  { label: 'CGST', value: '₹40,290 Cr', sharePct: 18.6 },
+  { label: 'SGST', value: '₹48,294 Cr', sharePct: 22.3 },
+  { label: 'IGST (incl. imports)', value: '₹1,27,779 Cr', sharePct: 59.1 },
+] as const;
+
+export interface GstStateRow {
+  state: string;
+  dec2026Crore: number;
+  yoyPct: number;
+  dec2025Crore?: number;
+  highlight?: string;
+}
+
+export const GST_STATE_WISE_DEC_2026: GstStateRow[] = [
+  { state: 'Maharashtra', dec2026Crore: 31427, yoyPct: 8, highlight: 'Largest contributor' },
+  { state: 'Karnataka', dec2026Crore: 14507, yoyPct: 21 },
+  { state: 'Haryana', dec2026Crore: 12168, yoyPct: 29 },
+  { state: 'Gujarat', dec2026Crore: 11978, yoyPct: 21 },
+  { state: 'Tamil Nadu', dec2026Crore: 10377, yoyPct: 6 },
+  { state: 'Uttar Pradesh', dec2026Crore: 9505, yoyPct: 31, highlight: 'Fastest top-6 state' },
+  { state: 'Delhi (UT)', dec2026Crore: 6529, yoyPct: 18, dec2025Crore: 5519 },
+  { state: 'Telangana', dec2026Crore: 6006, yoyPct: 33, dec2025Crore: 4523, highlight: '#3 % growth' },
+  { state: 'West Bengal', dec2026Crore: 5447, yoyPct: 14, dec2025Crore: 4781 },
+  { state: 'Odisha', dec2026Crore: 4483, yoyPct: 21, dec2025Crore: 3708 },
+  { state: 'Rajasthan', dec2026Crore: 4252, yoyPct: 12, dec2025Crore: 3808 },
+  { state: 'Madhya Pradesh', dec2026Crore: 3877, yoyPct: 40, dec2025Crore: 2775, highlight: '#2 % growth' },
+  { state: 'Kerala', dec2026Crore: 3126, yoyPct: 14, dec2025Crore: 2752 },
+  { state: 'Punjab', dec2026Crore: 2723, yoyPct: 45, dec2025Crore: 1879, highlight: '#1 % growth' },
+];
+
+
