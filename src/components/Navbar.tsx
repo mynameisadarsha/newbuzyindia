@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { ALL_CATEGORIES, CATEGORY_META } from '../types/news';
 
-const TOP_DESKS = ['current', 'financial', 'politics', 'lifestyle', 'travel'] as const;
+const TOP_DESKS = ['current', 'financial', 'politics', 'lifestyle'] as const;
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -38,6 +38,14 @@ export default function Navbar() {
               </Link>
             );
           })}
+          <Link
+            to="/india-trends"
+            className={`whitespace-nowrap shrink-0 transition-colors hover:text-[#141413] hover:underline underline-offset-4 decoration-[#d6d2c9] ${
+              location.pathname === '/india-trends' ? 'text-[#141413] font-semibold underline decoration-[#1e3a8a]' : ''
+            }`}
+          >
+            India Trends
+          </Link>
         </nav>
 
         {/* Mobile drawer toggle */}
@@ -83,7 +91,14 @@ export default function Navbar() {
               ))}
             </div>
 
-            <div className="pt-2 border-t border-[#e5e2dc]">
+            <div className="pt-2 border-t border-[#e5e2dc] space-y-1">
+              <Link
+                to="/india-trends"
+                onClick={() => setMobileOpen(false)}
+                className="block py-2 text-sm font-semibold text-[#1e3a8a] hover:text-[#141413]"
+              >
+                India Trends 2026
+              </Link>
               <Link
                 to="/saved"
                 onClick={() => setMobileOpen(false)}

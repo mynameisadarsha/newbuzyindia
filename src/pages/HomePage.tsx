@@ -188,6 +188,34 @@ export default function HomePage() {
         </section>
       )}
 
+      {/* Editorial Special Report Strip */}
+      <section className="bg-[#f3f0e9] border-b border-[#e5e2dc]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-0.5">
+            <p className="font-mono text-[11px] uppercase tracking-widest text-[#1e3a8a]">
+              Special Annual Report · 2026–2027
+            </p>
+            <p className="font-serif text-lg font-bold text-[#141413]">
+              Top Searches, Cricketers, Films, Zomato &amp; Swiggy Orders, Tourism, AI Jobs &amp; Real Estate
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-5 shrink-0 text-xs font-semibold">
+            <Link
+              to="/category/financial"
+              className="text-[#14532D] hover:underline underline-offset-4 whitespace-nowrap"
+            >
+              Nifty, Sensex &amp; Gold Returns →
+            </Link>
+            <Link
+              to="/india-trends"
+              className="px-4 py-2 bg-[#1e3a8a] text-white rounded-md hover:bg-[#172f70] transition-colors whitespace-nowrap"
+            >
+              Explore India Trends
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Tier 2: Top Headlines Trio (Financial, World, Sports) */}
       <section className="bg-white border-b border-[#e5e2dc] py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

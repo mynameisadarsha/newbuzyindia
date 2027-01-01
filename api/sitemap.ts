@@ -178,6 +178,17 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     urls.push(lines.join('\n'));
   }
 
+  urls.push(
+    [
+      '  <url>',
+      `    <loc>${escapeXml(`${SITE_URL}/india-trends`)}</loc>`,
+      `    <lastmod>${latestMod}</lastmod>`,
+      '    <changefreq>weekly</changefreq>',
+      '    <priority>0.9</priority>',
+      '  </url>',
+    ].join('\n')
+  );
+
   for (const legalPath of ['/privacy-policy', '/terms-of-service']) {
     urls.push(
       [

@@ -1,7 +1,12 @@
 import { NEWS_MEDIA } from '../assets/media';
 import type { ArticleRecord } from '../types/news';
 
+/**
+ * Legacy seed IDs removed from Firestore automatically when the editor clicks
+ * "Sync Latest Edition" inside Newsroom Studio (/studio).
+ */
 export const LEGACY_SEED_IDS = [
+  // v1 starter docs
   'seed-global-climate-trade-accord',
   'seed-rbi-liquidity-markets-rally',
   'seed-breaking-urban-rail-expansion',
@@ -12,943 +17,408 @@ export const LEGACY_SEED_IDS = [
   'seed-financial-personal-tax-checklist',
   'seed-world-shipping-corridor-update',
   'seed-politics-rural-broadband-phase',
+  // v2–v5 older Dec 2026 edition docs (replaced by 01 Jan 2027 edition)
+  'cur-jk-avalanche-relief-2026',
+  'fin-sensex-nifty-2026-close',
+  'pol-delimitation-commission-row-2026',
+  'wld-ukraine-pow-swap-un-transition-2026',
+  'spt-ishan-abhishek-t20i-2026-records',
+  'lif-independent-craft-2027',
+  'ent-bollywood-ott-2026-review',
+  'fod-himalayan-makhana-trends-2026',
+  'hlt-cancer-drug-cap-wellness-2027',
+  'trv-wellness-silent-retreats-2027',
+  'blg-closing-2026-ledger',
+  'cur-chief-secretaries-2026',
+  'cur-online-safety-it-act',
+  'fin-nifty-rbi-year-end-2026',
+  'fin-india-uk-dialogue-exports',
+  'pol-karnataka-state-symbols-bill',
+  'pol-anti-doping-and-pesa',
+  'wld-india-canada-fta-osce',
+  'wld-osce-vienna-unsc-maritime',
+  'spt-virat-kohli-kabini-privacy-2026',
+  'spt-india-sri-lanka-t20i',
+  'spt-aiff-domestic-football-2026',
+  'lif-quiet-luxury-urban-india',
+  'lif-data-driven-daily-habits',
+  'ent-cinema-ott-2026-shifts',
+  'ent-year-end-festival-watchlist',
+  'food-hyper-regional-indian-menus',
+  'food-nostalgic-functional-drinks',
+  'hlth-precision-oncology-food-medicine',
+  'hlth-preventive-biomarkers-sleep',
+  'trv-slow-travel-western-ghats',
+  'trv-snack-tourism-heritage-walks',
+  'blg-welcome-expanded-buzyindia',
+  'blg-year-end-finance-checklist',
 ];
 
+const JAN_1_2027 = new Date('2027-01-01T08:00:00+05:30').getTime();
+const HOUR = 60 * 60 * 1000;
+
 export const SEED_ARTICLES: ArticleRecord[] = [
-  // === 31 DEC 2026 YEAR-END EDITION (11 — 1 per desk) ===
+  // === 01 JAN 2027 FRESH EDITION (14 stories across all 11 desks) ===
   {
-    id: 'cur-jk-avalanche-relief-2026',
-    slug: 'bandipora-avalanches-pm-relief-iaf-supplies-dec-2026',
-    title: 'Severe Winter Avalanches Hit J&K’s Bandipora; PM Announces Relief as IAF Drops Supplies',
+    id: 'cur-sudarshan-chakra-gdp-2027',
+    slug: 'defence-clears-sudarshan-chakra-mospi-gdp-back-series-2027',
+    title: 'Defence Ministry Clears ‘Sudarshan Chakra’ Missile Shield; Revised 2022–23 GDP Series Released',
     excerpt:
-      'Deadly avalanches in Jammu & Kashmir and heavy snow alerts in Himachal’s Lahaul-Spiti prompted emergency air-drops and PMNRF aid on New Year’s Eve.',
-    content: `Emergency teams and the Indian Air Force stepped up winter relief operations across northern India on December 31 after deadly avalanches struck the Bandipora district of Jammu and Kashmir alongside severe snowfall alerts in neighboring hill states.
+      'New Delhi opened 2027 with two landmark institutional milestones: indigenous air-defence clearance and an updated macroeconomic GDP baseline.',
+    content: `India entered the new year with major approvals across national security and economic measurement. The Ministry of Defence cleared the indigenous ‘Sudarshan Chakra’ missile shield project, designed to strengthen multi-layered air defence coverage and deepen domestic aerospace manufacturing.
 
-Prime Minister Narendra Modi expressed deep anguish over the loss of lives in the Bandipora avalanches and announced ex-gratia assistance of ₹2 lakh from the Prime Minister’s National Relief Fund (PMNRF) for the next of kin of each deceased victim, along with ₹50,000 for those injured.
+In parallel, the Ministry of Statistics and Programme Implementation (MoSPI) released its revised historical GDP back-series calibrated to the 2022–23 base year. Economists noted that the updated benchmark provides a cleaner framework for comparing long-term industrial, services, and digital-economy output against post-pandemic baselines.
 
-With highway corridors blocked by fresh snow in Himachal Pradesh’s Lahaul-Spiti under red alerts, Indian Air Force aircraft carried out supply drops to isolated pockets across Kashmir and Ladakh.
+Defence analysts said multi-year procurement clarity around Sudarshan Chakra gives domestic suppliers, electronics partners, and propulsion labs a stable production runway. Combined with updated national-accounts tracking, policymakers now head into the upcoming Union Budget cycle with fresher macroeconomic comparators and sharper strategic priorities.
 
-Meanwhile, authorities in major metropolitan centers prepared for heavy New Year’s Eve crowds, with Delhi Metro extending last-train services until 1 AM to ensure safe late-night dispersal.`,
+Both announcements capped a busy transition from December 31 into January 1, setting the tone for India’s fiscal and security agenda in 2027.`,
     category: 'current',
-    coverImage: NEWS_MEDIA.travelScenic,
-    coverCaption: 'Winter weather disruptions prompted emergency relief operations across high-altitude Himalayan districts.',
+    coverImage: NEWS_MEDIA.leadSummit,
+    coverCaption: 'India’s policy calendar opens 2027 with defence modernization and revised economic benchmarks.',
     authorName: 'BuzyIndia Editorial Desk',
-    authorRole: 'National Affairs Desk',
-    authorId: 'buzyindia-editorial',
+    authorRole: 'National Affairs',
+    authorId: 'seed',
     readTimeMinutes: 3,
     status: 'published',
     isTrending: true,
     isFeatured: true,
-    publishedDateLabel: '31 Dec 2026',
-    createdAtMs: 1798720000000,
-    updatedAtMs: 1798720000000,
+    publishedDateLabel: '01 Jan 2027',
+    createdAtMs: JAN_1_2027,
+    updatedAtMs: JAN_1_2027,
     isSeedPreview: true,
   },
   {
-    id: 'fin-sensex-nifty-2026-close',
-    slug: 'sensex-rebounds-703-points-dec-31-2026-year-end-wrap',
-    title: 'Sensex Jumps 703 Points on Year-End Rebound, Yet 2026 Ends Decade-Long Winning Streak',
+    id: 'fin-nifty-sensex-gold-silver-2027',
+    slug: 'nifty-sensex-2026-close-top-stocks-gold-silver-returns-2027',
+    title: 'Sensex & Nifty Close 2026 Down ~3.5%; Pharma Shines as IT, Gold & Silver Pull Back',
     excerpt:
-      'Benchmarks rallied on December 31 to close at 82,249 and 25,310, though full-year declines of over 3% snapped a streak dating back to 2015.',
-    content: `Indian equity benchmarks closed the final trading session of 2026 on a firm note, snapping a two-day slide as value buying lifted banking, metal, auto, and IT heavyweights on December 31.
+      'Indian equities snapped a 10-year winning streak as Sensex ended at 82,253 and Nifty at 25,260, while gold and silver cooled sharply from early-2026 peaks.',
+    content: `Indian equity benchmarks closed 2026 in negative territory, ending a decade-long winning streak under the weight of foreign institutional investor (FII) outflows, global interest-rate volatility, and crude swings. The BSE Sensex slipped roughly 3.6% to settle at 82,253.23, while the Nifty 50 eased 3.33% to finish at 25,259.50.
 
-The BSE Sensex climbed 702.77 points, or 0.86 percent, to finish the year at 82,249.19, while the Nifty 50 gained 231.25 points, or 0.92 percent, to settle at 25,309.90. Gains followed a sharp December 30 pullback driven by global cues and caution over U.S. Federal Reserve rate expectations.
+Beneath the flat-to-negative headline indices, stock dispersion was sharp. BSE Ltd. (+50.7% to +57.7%), Eternal Ltd. (+48.7% to +48.8%), Apollo Hospitals (+33.1% to +36%), Sun Pharmaceutical (+24.3% to +28.3%), Adani Ports (+26%), and ICICI Bank (+21%) led gainers. Nifty Pharma stood out as the year’s strongest sectoral index, jumping roughly 37% to 39%.
 
-Despite the late bounce, calendar year 2026 ended in negative territory—with the Sensex down roughly 3.48 percent and the Nifty lower by about 3.13 percent—bringing an end to Indian equities’ decade-long streak of consecutive annual gains stretching back to 2015.
+On the downside, Tata Motors Passenger Vehicles (-33.4%), Jio Financial Services (-33.1%), Infosys (-32.6% to -32.8%), ITC (-26.6%), Maruti Suzuki (-22.5% to -23.3%), Reliance Industries (-22%), and TCS (-21.8%) weighed on benchmarks. Nifty IT fell 15.87% and Nifty FMCG dropped 13.99% amid cautious overseas tech spending, AI-transition reassessment, and input-cost pressures.
 
-In its December 30 Financial Stability Report, the Reserve Bank of India noted that domestic banks remain resilient with gross NPAs at a multi-decade low of 1.6 percent as of September 2026, while flagging the need to monitor rising household debt, gold loan stress, and AI-era cyber risks.`,
+Precious metals also swung dramatically after their historic 2025 bull run. On MCX, gold ended late December near ₹1.23–₹1.25 lakh per 10 grams — roughly 30% below January 2026 peaks and down 16% to 20% globally year-to-date. Silver experienced an even steeper reversal, correcting over 60% from spike highs before stabilizing near ₹1.47–₹1.50 lakh per kg. Even after the pullback, investors holding from 2024–2025 levels remain comfortably ahead.`,
     category: 'financial',
     coverImage: NEWS_MEDIA.financialMarkets,
-    coverCaption: 'Value buying across banking and metal counters lifted benchmarks on the final trading day of 2026.',
-    authorName: 'BuzyIndia Editorial Desk',
-    authorRole: 'Markets & Economy Desk',
-    authorId: 'buzyindia-editorial',
+    coverCaption: 'Explore full index, stock, sector, and bullion tables on the Finance desk above.',
+    authorName: 'BuzyIndia Markets Desk',
+    authorRole: 'Markets & Economy',
+    authorId: 'seed',
     readTimeMinutes: 4,
     status: 'published',
     isTrending: true,
     isFeatured: false,
-    publishedDateLabel: '31 Dec 2026',
-    createdAtMs: 1798719000000,
-    updatedAtMs: 1798719000000,
+    publishedDateLabel: '01 Jan 2027',
+    createdAtMs: JAN_1_2027 - 1 * HOUR,
+    updatedAtMs: JAN_1_2027 - 1 * HOUR,
     isSeedPreview: true,
   },
   {
-    id: 'pol-delimitation-commission-row-2026',
-    slug: 'opposition-objects-cec-inclusion-delimitation-commission-2026',
-    title: 'Opposition Criticises Inclusion of CEC in Newly Constituted Delimitation Commission',
+    id: 'wld-la28-olympic-cricket-2027',
+    slug: 'la28-olympics-cricket-qualification-india-australia-gb-sa-2027',
+    title: 'Cricket Seals Historic LA28 Olympic Spots for India, Australia, Great Britain & South Africa',
     excerpt:
-      'Following a Law Ministry notification naming Justice Satish Chandra Sharma (Retd) as chair, Congress leaders questioned the neutrality of the redrawing panel.',
-    content: `A fresh political debate erupted in New Delhi on December 30–31 after the Ministry of Law and Justice notified a newly constituted Delimitation Commission chaired by retired Supreme Court judge Justice Satish Chandra Sharma.
+      'Based on the December 31, 2026 T20I rankings cutoff, four nations earned direct entry for cricket’s Olympic return after 128 years alongside hosts USA.',
+    content: `Cricket officially locked in the headline qualifiers for its return to the Olympic Games at Los Angeles 2028 after a 128-year absence. Following the December 31, 2026 ICC T20I rankings cutoff, the ICC and IOC confirmed direct automatic qualification spots for India, Australia, Great Britain (via England), and South Africa, with the United States entering the men’s draw as host nation.
 
-Opposition leaders sharply objected to the inclusion of Chief Election Commissioner Gyanesh Kumar as an ex officio member of the commission tasked with reviewing constituency boundaries under the Delimitation Act.
+The cutoff turned late-2026 bilateral T20I series into decisive points battles, elevating the format’s competitive stakes well outside traditional World Cup cycles. For Indian cricket, direct Olympic entry ensures both men’s and women’s programmes can begin long-term 2028 preparation immediately.
 
-Congress President Mallikarjun Kharge and Leader of Opposition in the Lok Sabha Rahul Gandhi argued that placing the head of the Election Commission inside the panel raises concerns about institutional independence during future boundary revisions.
-
-Separately, regional parties urged External Affairs Minister S. Jaishankar to pursue swift diplomatic repatriation for Indian fishermen apprehended by Sri Lankan authorities in separate December 30 incidents.`,
-    category: 'politics',
-    coverImage: NEWS_MEDIA.indiaParliament,
-    coverCaption: 'Institutional independence and electoral boundary reviews dominate year-end political debate.',
-    authorName: 'BuzyIndia Editorial Desk',
-    authorRole: 'Political Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '31 Dec 2026',
-    createdAtMs: 1798718000000,
-    updatedAtMs: 1798718000000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'wld-ukraine-pow-swap-un-transition-2026',
-    slug: 'russia-ukraine-350-prisoner-swap-un-guterres-exit-dec-2026',
-    title: 'Russia and Ukraine Swap 350 Prisoners Each Ahead of New Year Truce as Guterres Exits UN',
-    excerpt:
-      'The major detainee exchange took place hours before a temporary two-day ceasefire, closing a dramatic year marked by leadership shifts at the United Nations.',
-    content: `Russia and Ukraine completed a major prisoner-of-war swap on December 30–31, exchanging 350 detainees each just hours before a scheduled two-day temporary New Year ceasefire took effect.
-
-The exchange offered a brief humanitarian pause following heavy aerial strikes that damaged infrastructure and caused civilian casualties in Kyiv and other regions earlier in the week.
-
-At United Nations headquarters in New York, Secretary-General António Guterres formally concluded his ten-year tenure on December 30, with Catherine Pollard stepping in as caretaker head amid Security Council deadlocks over a permanent successor.
-
-Elsewhere in global diplomacy, the United States completed its formal withdrawal from UNESCO, leaving behind unpaid dues exceeding $757 million, while Canadian and U.S. officials traded calls pressing for de-escalation following military strikes in Havana.`,
+In separate New Year Honours news, former New Zealand captain Kane Williamson was named to receive a knighthood, becoming only the second Blackcaps cricketer to earn the distinction.`,
     category: 'world',
-    coverImage: NEWS_MEDIA.leadSummit,
-    coverCaption: 'Multilateral diplomacy enters 2027 facing major transitions at the United Nations and beyond.',
-    authorName: 'BuzyIndia Editorial Desk',
-    authorRole: 'World Affairs Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 4,
-    status: 'published',
-    isTrending: true,
-    isFeatured: false,
-    publishedDateLabel: '31 Dec 2026',
-    createdAtMs: 1798717000000,
-    updatedAtMs: 1798717000000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'spt-ishan-abhishek-t20i-2026-records',
-    slug: 'ishan-kishan-abhishek-sharma-top-2026-t20i-run-charts',
-    title: 'Ishan Kishan and Abhishek Sharma Finish 2026 Atop Global T20I Run Charts',
-    excerpt:
-      'India dominated white-ball records in 2026 even as the women’s side concluded a 2-1 T20I series loss in South Africa ahead of February’s Champions Trophy.',
-    content: `Indian batters closed out 2026 firmly atop men’s international T20 cricket, led by Ishan Kishan’s record-breaking calendar year haul of 1,358 runs across 40 innings—surpassing the previous Full Member mark of 1,326 runs set in 2021.
-
-Right behind him, Abhishek Sharma finished second worldwide with 1,209 T20I runs at an astonishing strike rate of 204.91, striking 91 sixes for the highest annual total by a Full Member batter. Overall, five Indian batters ranked among the year’s top seven run-scorers.
-
-In women’s cricket, India fell 2-1 in their T20I series against South Africa on December 30 after posting 134/7 in Potchefstroom—key preparation ahead of the inaugural ICC Women’s Champions Trophy hosted in India in February 2027.
-
-Attention now shifts directly to 2027’s opening fixtures, with Zimbabwe’s white-ball tour of India beginning January 3 at Eden Gardens in Kolkata.`,
-    category: 'sports',
     coverImage: NEWS_MEDIA.sportsStadium,
-    coverCaption: 'India’s white-ball firepower capped a historic statistical year heading into 2027 fixtures.',
-    authorName: 'BuzyIndia Editorial Desk',
-    authorRole: 'Sports Desk',
-    authorId: 'buzyindia-editorial',
+    coverCaption: 'Los Angeles 2028 brings T20 cricket back to the Olympic programme after 128 years.',
+    authorName: 'BuzyIndia World Desk',
+    authorRole: 'Global Sports & Affairs',
+    authorId: 'seed',
     readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '31 Dec 2026',
-    createdAtMs: 1798716500000,
-    updatedAtMs: 1798716500000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'lif-independent-craft-2027',
-    slug: 'indian-fashion-lifestyle-turn-to-independent-craft-2027',
-    title: 'Beyond Viral Collabs: Why Indian Lifestyle and Design Favor Independent Craft Entering 2027',
-    excerpt:
-      'Designers and readers alike are pushing back against gimmick collaborations in favor of native textiles, quiet interiors, and slower everyday habits.',
-    content: `As 2026 winds down, a quiet reset is underway across India’s fashion studios, home design circles, and cultural calendars: exhaustion with hyper-viral brand collaborations and performative aesthetic trends.
-
-Independent labels working directly with indigenous weaves, handloom clusters, and natural materials are gaining stronger word-of-mouth support from buyers tired of logo-heavy drops engineered strictly for social feeds.
-
-The same preference shows up in daily living—less cluttered homes, fewer impulsive online purchases, and renewed appreciation for durable craftsmanship meant to age gracefully over years rather than weeks.`,
-    category: 'lifestyle',
-    coverImage: NEWS_MEDIA.lifestyleLiving,
-    coverCaption: 'Smaller craft-led studios and understated interiors define India’s design mood for 2027.',
-    authorName: 'BuzyIndia Editorial Desk',
-    authorRole: 'Lifestyle Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '31 Dec 2026',
-    createdAtMs: 1798716000000,
-    updatedAtMs: 1798716000000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'ent-bollywood-ott-2026-review',
-    slug: 'bollywood-franchises-and-regional-ott-shift-2026-year-end',
-    title: 'Spectacle Meets Fatigue: What 2026’s Box Office and Streaming Boom Mean for 2027',
-    excerpt:
-      'While tentpole epics and sequels drew big theatrical numbers, Indian audiences increasingly split watchlists across regional hits and tighter OTT dramas.',
-    content: `Hindi cinema closed 2026 balancing commercial scale with creative scrutiny. Franchise sequels, mythological epics, and star-led tentpoles drove major box office headlines, yet critics noted growing viewer fatigue around predictable formulas.
-
-At the same time, streaming platforms underscored how decentralized Indian entertainment has become. Tamil, Telugu, Malayalam, and Punjabi releases captured nationwide audiences alongside taut courtroom series, crime thrillers, and unscripted comedy formats.
-
-Heading into 2027, filmmakers face a clear takeaway: spectacle opens weekends, but original writing keeps audiences talking long after the credits roll.`,
-    category: 'entertainment',
-    coverImage: NEWS_MEDIA.entertainmentCinema,
-    coverCaption: 'Original storytelling and regional cinema reshaped Indian watchlists across 2026.',
-    authorName: 'BuzyIndia Editorial Desk',
-    authorRole: 'Entertainment Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '31 Dec 2026',
-    createdAtMs: 1798715800000,
-    updatedAtMs: 1798715800000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'fod-himalayan-makhana-trends-2026',
-    slug: 'india-food-trends-reject-gimmicks-himalayan-makhana-2027',
-    title: 'Chefs Call Time on Food Gimmicks as Himalayan Menus and Makhana Lead Indian Kitchens',
-    excerpt:
-      'Diners are leaving behind smoke-filled cocktails and forced truffle oil, embracing ingredient-first Northeast dishes, millets, and everyday foxnuts.',
-    content: `Ask chefs and food writers across India what deserves to stay behind in 2026, and the answer is surprisingly united: truffle oil poured over classic dishes, theatrical smoke clouds, and awkward “protein-ified” versions of traditional snacks.
-
-Taking their place on menus heading into 2027 are hyper-regional plates built on honest local sourcing—particularly elevated Himalayan and Northeast Indian cuisines highlighting fermented broths, wild herbs, and seasonal produce.
-
-At home, grocery baskets tell a parallel story. Roasted makhana (foxnuts) has firmly overtaken conventional fried chips in urban pantries, joined by everyday millets such as ragi, bajra, and jowar.`,
-    category: 'food',
-    coverImage: NEWS_MEDIA.foodCulinary,
-    coverCaption: 'Ingredient-led regional dishes and traditional grains anchor India’s year-end dining table.',
-    authorName: 'BuzyIndia Editorial Desk',
-    authorRole: 'Food Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '31 Dec 2026',
-    createdAtMs: 1798715500000,
-    updatedAtMs: 1798715500000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'hlt-cancer-drug-cap-wellness-2027',
-    slug: 'anti-cancer-drug-margin-cap-preventive-health-2027',
-    title: 'Anti-Cancer Drug Margins Capped at 30% as Preventive Wellness Gains Ground for 2027',
-    excerpt:
-      'Lower oncology trade margins ease costs for families while personalized sleep, gut health, and doctor-guided nutrition replace generic health fads.',
-    content: `Policy changes and everyday habits aligned around affordability and prevention as 2026 drew to a close, led by trade margin rationalization capping anti-cancer drug margins at 30 percent to ease financial pressure on patients and caregivers.
-
-On the consumer side, clinicians report steady growth in routine blood screenings, structured sleep hygiene, and gut-health nutrition—moving well past one-size-fits-all detoxes toward measurable, long-term health maintenance.
-
-Entering 2027, health literacy in India is increasingly practical: consistent walking, strength training, balanced regional diets, and earlier diagnosis of chronic conditions.`,
-    category: 'health',
-    coverImage: NEWS_MEDIA.healthWellness,
-    coverCaption: 'Affordable care and evidence-based preventive routines lead India’s 2027 health priorities.',
-    authorName: 'BuzyIndia Editorial Desk',
-    authorRole: 'Health Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '31 Dec 2026',
-    createdAtMs: 1798715200000,
-    updatedAtMs: 1798715200000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'trv-wellness-silent-retreats-2027',
-    slug: 'wellness-travel-silent-retreats-digital-detox-india-2027',
-    title: 'Silent Retreats and ‘Gymcations’ Replace New Year Party Trips Across India Entering 2027',
-    excerpt:
-      'Searches for wellness travel jumped 1,600% as Indian travelers trade noisy countdown crowds for off-grid nature breaks in Rishikesh, Kerala, and Mulshi.',
-    content: `Instead of crowded club countdowns, thousands of Indian travelers are ringing in 2027 with quieter, restorative breaks designed to reset mind and body after a demanding year.
-
-Search trend data heading into New Year 2027 highlights a massive 1,600 percent surge in queries for “wellness travel India,” alongside a 950 percent rise in fitness-focused trips and a 150 percent jump in interest for silent retreats.
-
-Short three-to-four-day micro-holidays are leading bookings, allowing busy professionals to unplug at limited-Wi-Fi eco-stays in Mulshi, Dehradun, Rishikesh, and traditional Ayurvedic centers in Kerala without taking extended leave.`,
-    category: 'travel',
-    coverImage: NEWS_MEDIA.travelScenic,
-    coverCaption: 'Quiet nature retreats and short wellness escapes lead India’s New Year 2027 travel bookings.',
-    authorName: 'BuzyIndia Editorial Desk',
-    authorRole: 'Travel Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '31 Dec 2026',
-    createdAtMs: 1798715000000,
-    updatedAtMs: 1798715000000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'blg-closing-2026-ledger',
-    slug: 'closing-the-2026-ledger-calm-news-entering-2027',
-    title: 'Closing the 2026 Ledger: Quiet Lessons From a Fast, Noisy Year',
-    excerpt:
-      'As BuzyIndia steps into 2027 across 11 desks, a brief note on why clear facts, privacy, and unhurried reading matter more than ever.',
-    content: `Every December 31 invites a familiar rush of highlight reels, hot takes, and bold predictions. Yet looking back across 2026, the stories that lingered longest were rarely the loudest ones.
-
-They were the reminders that institutions matter, that human privacy deserves respect even for public figures, that markets reward patience over panic, and that everyday choices—how we eat, travel, rest, and pay attention—shape a life far more than whatever trends for twelve hours.
-
-Entering 2027, our promise at BuzyIndia stays simple: clear reporting across all 11 desks, fewer distractions, and calm pages built to respect your time.`,
-    category: 'blog',
-    coverImage: NEWS_MEDIA.editorialBlog,
-    coverCaption: 'Looking ahead to 2027 with calm, factual daily reporting across 11 desks.',
-    authorName: 'BuzyIndia Editorial Desk',
-    authorRole: 'Editorial Note',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '31 Dec 2026',
-    createdAtMs: 1798714800000,
-    updatedAtMs: 1798714800000,
-    isSeedPreview: true,
-  },
-
-  // === EARLIER ARCHIVE (23 stories — 25–27 Dec 2026) ===
-  // CURRENT AFFAIRS (2)
-  {
-    id: 'cur-chief-secretaries-2026',
-    slug: 'pm-chairs-sixth-national-conference-of-chief-secretaries',
-    title: 'Sixth National Conference of Chief Secretaries Charts Cooperative Growth Roadmap',
-    excerpt:
-      'Top state and central administrators gathered in New Delhi on December 26–27 to accelerate deregulation, piped gas access, and technology-led governance.',
-    content: `Prime Minister Narendra Modi chaired the sixth National Conference of Chief Secretaries in New Delhi across December 26 and 27, bringing senior civil servants from across states together to sharpen execution on shared national priorities.
-
-Centered on the theme of Viksit Rajya for Viksit Bharat 2047, working sessions examined mining-led regional growth, faster infrastructure clearances, and streamlining compliance under the second phase of deregulation.
-
-Delegates also reviewed practical lessons from states rolling out piped natural gas networks, modernized land records, and digital grievance portals built to shorten approval waits for households and local enterprises.
-
-Alongside domestic execution, briefing panels explored how India’s recently negotiated trade agreements can open fresh manufacturing and services opportunities beyond traditional metro corridors.`,
-    category: 'current',
-    coverImage: NEWS_MEDIA.techEconomy,
-    coverCaption: 'Urban infrastructure and technology-enabled public services anchored discussions in New Delhi.',
-    authorName: 'Meera Nair',
-    authorRole: 'National Affairs Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 4,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '27 Dec 2026',
-    createdAtMs: 1798362000000,
-    updatedAtMs: 1798362000000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'cur-online-safety-it-act',
-    slug: 'india-accelerates-online-safety-and-it-act-consultations',
-    title: 'Union Government Steps Up Consultations to Tackle Deepfakes and Digital Arrest Scams',
-    excerpt:
-      'Following Good Governance Day, policymakers are reviewing social media accountability rules and potential updates to the Information Technology Act.',
-    content: `Rising public concern over synthetic deepfakes, coordinated financial impersonation, and so-called digital arrest scams has pushed online safety reforms near the top of New Delhi’s administrative agenda as 2026 concludes.
-
-Marked alongside Good Governance Day on December 25, stakeholder consultations have focused on algorithmic transparency, faster takedown obligations for verified fraud networks, and clearer reporting channels for affected families.
-
-Legal observers note that a modernized statutory framework could replace patchwork rules crafted more than two decades ago under the Information Technology Act, 2000, aligning enforcement with today’s smartphone-first payments and media ecosystem.`,
-    category: 'current',
-    coverImage: NEWS_MEDIA.editorialBlog,
-    coverCaption: 'Cyber accountability and digital literacy are central to upcoming policy reviews.',
-    authorName: 'Kavya Sharma',
-    authorRole: 'Current Affairs Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '26 Dec 2026',
-    createdAtMs: 1798340000000,
-    updatedAtMs: 1798340000000,
-    isSeedPreview: true,
-  },
-
-  // FINANCIAL NEWS (2)
-  {
-    id: 'fin-nifty-rbi-year-end-2026',
-    slug: 'nifty-consolidates-near-25000-amid-fii-flows-and-rbi-stance',
-    title: 'Nifty Consolidates Near 25,000 Mark as Markets Weigh GDP Strength Against RBI Caution',
-    excerpt:
-      'With Q2 FY27 growth printing at 7.9% and the RBI focused on inflation control, year-end investors turn selective across banking and industrial stocks.',
-    content: `Indian equity benchmarks moved in a measured range through the final trading week of December 2026, with the Nifty hovering around the 25,000 to 25,280 band after retreating modestly from earlier monthly highs.
-
-Near-term trading reflects cautious foreign institutional positioning and elevated year-end profit booking, even as domestic macro fundamentals remain comparatively sturdy. Official figures recently placed India’s Q2 FY27 GDP expansion at 7.9% year-on-year, beating earlier consensus forecasts.
-
-On the policy side, the Reserve Bank of India’s Monetary Policy Committee has emphasized price stability after implementing a 50 basis point repo rate hike to contain sticky inflation pressures. Lenders have meanwhile received guidance to preserve disciplined loan-to-value cushions across gold-backed credit portfolios, keeping collateral auctions as a final resort.
-
-Portfolio strategists advise long-term retail investors to stay disciplined ahead of the January earnings season, watching margin commentary and export order pipelines closely.`,
-    category: 'financial',
-    coverImage: NEWS_MEDIA.financialMarkets,
-    coverCaption: 'Mumbai’s financial district entering the final trading week of December 2026.',
-    authorName: 'Rohan Kulkarni',
-    authorRole: 'Markets & Economy Editor',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 4,
     status: 'published',
     isTrending: true,
     isFeatured: false,
-    publishedDateLabel: '27 Dec 2026',
-    createdAtMs: 1798359000000,
-    updatedAtMs: 1798359000000,
+    publishedDateLabel: '01 Jan 2027',
+    createdAtMs: JAN_1_2027 - 2 * HOUR,
+    updatedAtMs: JAN_1_2027 - 2 * HOUR,
     isSeedPreview: true,
   },
   {
-    id: 'fin-india-uk-dialogue-exports',
-    slug: 'india-exports-top-860-billion-amid-uk-financial-dialogue',
-    title: 'India’s Export Momentum and India-UK Financial Dialogue Anchor 2027 Trade Outlook',
+    id: 'spt-zimbabwe-tour-carlsen-blitz-2027',
+    slug: 'zimbabwe-eden-gardens-tour-magnus-carlsen-10th-world-blitz-2027',
+    title: 'Zimbabwe Trains at Eden Gardens for First India Tour in 24 Years; Carlsen Wins 10th Blitz Title',
     excerpt:
-      'Policymakers point to $860 billion in exports and deeper bilateral services ties as buffers against slower global demand.',
-    content: `India is closing the calendar year with services and merchandise trade remaining bright spots in the broader growth picture, highlighted by total exports crossing $860 billion in the preceding fiscal period.
+      'Ahead of the January 3 ODI opener in Kolkata, Zimbabwe wrapped New Year’s Eve prep as Magnus Carlsen claimed record chess gold in Istanbul.',
+    content: `Zimbabwe’s men’s cricket team trained under cool winter light at Eden Gardens on New Year’s Eve, putting final touches on their game plan before their ODI series against India opens on January 3, 2027. The fixtures mark Zimbabwe’s first bilateral tour of India in 24 years, drawing strong nostalgic interest from Kolkata fans.
 
-At the 14th India-UK Economic and Financial Dialogue in New Delhi, officials reviewed practical steps to widen cross-border investment flows, deepen capital market cooperation, and expand market access for fintech and green infrastructure firms.
-
-Economists note that diversified export partners—spanning Europe, the Gulf, and North America—are helping steady external balances while manufacturing capacity scales up under domestic incentive programs.`,
-    category: 'financial',
-    coverImage: NEWS_MEDIA.leadSummit,
-    coverCaption: 'Bilateral economic talks focused on capital flows and financial services cooperation.',
-    authorName: 'Rohan Kulkarni',
-    authorRole: 'Markets & Economy Editor',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '26 Dec 2026',
-    createdAtMs: 1798330000000,
-    updatedAtMs: 1798330000000,
-    isSeedPreview: true,
-  },
-
-  // POLITICAL NEWS (2)
-  {
-    id: 'pol-karnataka-state-symbols-bill',
-    slug: 'karnataka-assembly-passes-state-symbols-bill-2026',
-    title: 'Karnataka Assembly Passes State Symbols Bill, Sparking Fresh Federalism Debate',
-    excerpt:
-      'Unanimous passage of the legislation addressing the state flag, emblem, and song awaits formal assent while drawing national constitutional attention.',
-    content: `The Karnataka Legislative Assembly unanimously cleared the Karnataka State Symbols (Prevention of Improper Use) Bill, 2026, setting out formal statutory protection for the state’s distinct flag, emblem, and anthem pending gubernatorial assent.
-
-Supporters framed the bill as a dignified preservation of regional heritage and linguistic identity within India’s federal structure, while legal commentators revisited how state-level symbols sit alongside national integration standards and the Flag Code of India.
-
-Across parliamentary corridors in New Delhi, analysts view the moment as another sign that questions of state autonomy, fiscal devolution, and cultural representation will remain active themes heading into upcoming state election cycles.`,
-    category: 'politics',
-    coverImage: NEWS_MEDIA.indiaParliament,
-    coverCaption: 'Legislative developments in Bengaluru and New Delhi have reopened federal debates.',
-    authorName: 'Vikramaditya Rao',
-    authorRole: 'Political Correspondent',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 4,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '26 Dec 2026',
-    createdAtMs: 1798335000000,
-    updatedAtMs: 1798335000000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'pol-anti-doping-and-pesa',
-    slug: 'parliament-clears-anti-doping-amendment-reviews-pesa',
-    title: 'Rajya Sabha Tightens Anti-Doping Law as Committee Urges Stronger Local Governance',
-    excerpt:
-      'Amended legislation criminalizes trafficking of banned sports substances while lawmakers press for closer implementation of tribal self-rule under PESA.',
-    content: `The Rajya Sabha passed the National Anti-Doping (Amendment) Bill, 2026 via voice vote, strengthening India’s sports governance framework by expressly criminalizing the trafficking of prohibited performance-enhancing substances.
-
-Separately, the Parliamentary Committee on Rural Development and Panchayati Raj urged ministries to take a more proactive coordination role in implementing the Provisions of the Panchayats (Extension to Scheduled Areas) Act across eligible states.
-
-Lawmakers from both benches noted that timely central guidance paired with transparent state execution remains essential to ensure local communities benefit directly from public welfare allocations.`,
-    category: 'politics',
-    coverImage: NEWS_MEDIA.indiaParliament,
-    coverCaption: 'Early morning view of the historic circular colonnades in New Delhi.',
-    authorName: 'Vikramaditya Rao',
-    authorRole: 'Political Correspondent',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '25 Dec 2026',
-    createdAtMs: 1798250000000,
-    updatedAtMs: 1798250000000,
-    isSeedPreview: true,
-  },
-
-  // WORLD NEWS (2)
-  {
-    id: 'wld-india-canada-fta-osce',
-    slug: 'india-canada-conclude-free-trade-talks-amid-global-outreach',
-    title: 'India and Canada Wrap Up Major Free Trade Talks During Multi-Nation Diplomatic Tour',
-    excerpt:
-      'Negotiators closed a tariff-slashing bilateral pact alongside high-level strategic meetings with European Union leadership in Brussels.',
-    content: `Concluding a busy mid-December diplomatic tour spanning the Czech Republic, Canada, the United States, and Belgium, India and Canada finalized negotiations on a comprehensive free trade agreement aimed at trimming or eliminating tariffs across a wide band of bilateral goods.
-
-Business chambers in both capitals welcomed the breakthrough as a practical reset for agri-food, clean energy, education, and technology services partnerships heading into 2027.
-
-Earlier on the same leg, talks in Brussels focused on advancing the India-EU Strategic Partnership, resilient supply chains, and coordinated standards for emerging digital infrastructure.`,
-    category: 'world',
-    coverImage: NEWS_MEDIA.leadSummit,
-    coverCaption: 'Delegates convening at an international plenary session on trade and diplomacy.',
-    authorName: 'Ananya Deshmukh',
-    authorRole: 'World Affairs Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 4,
-    status: 'published',
-    isTrending: true,
-    isFeatured: false,
-    publishedDateLabel: '27 Dec 2026',
-    createdAtMs: 1798356000000,
-    updatedAtMs: 1798356000000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'wld-osce-vienna-unsc-maritime',
-    slug: 'osce-reaches-vienna-accord-as-un-focuses-on-seafarer-safety',
-    title: 'OSCE Secures Last-Minute Leadership Accord as UN Council Addresses Seafarer Safety',
-    excerpt:
-      'All 57 participating states broke a deadlock at Vienna’s Hofburg Palace while UN diplomats prioritized preventative maritime diplomacy.',
-    content: `Following emergency late-night talks at Vienna’s Hofburg Palace, the 57 member states of the Organization for Security and Co-operation in Europe reached a consensus leadership deal, averting a threatened institutional impasse for the regional security body.
-
-Meanwhile in New York, the UN Security Council used its December agenda to place heightened attention on preventative diplomacy, African Union peace support coordination, and legal protections for civilian seafarers navigating contested maritime corridors.
-
-Diplomats noted that keeping multilateral channels functional—even amid sharp geopolitical friction—remains vital to preserving shipping lanes and crisis communications.`,
-    category: 'world',
-    coverImage: NEWS_MEDIA.leadSummit,
-    coverCaption: 'Multilateral diplomacy dominated year-end meetings in Vienna and New York.',
-    authorName: 'Ananya Deshmukh',
-    authorRole: 'World Affairs Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '25 Dec 2026',
-    createdAtMs: 1798240000000,
-    updatedAtMs: 1798240000000,
-    isSeedPreview: true,
-  },
-
-  // SPORTS (3)
-  {
-    id: 'spt-virat-kohli-kabini-privacy-2026',
-    slug: 'virat-kohli-kabini-visit-fan-ruckus-family-privacy-statement',
-    title: 'Virat Kohli Condemns Fan Ruckus During Kabini Family Trip, Calls for Privacy and Safety',
-    excerpt:
-      'After crowds surrounded his car on the highway near H.D. Kote during a private Christmas safari holiday with Anushka Sharma and their children, Kohli said aggressive behavior crosses a line.',
-    content: `A quiet year-end wildlife retreat in southern Karnataka turned into a stark privacy flashpoint this week after cricketer Virat Kohli spoke out against unruly crowds that surrounded his family’s vehicle during their trip to Kabini.
-
-Around Christmas, Kohli traveled with his wife, actor Anushka Sharma, and their children, Vamika and Akaay, to Kabini in H.D. Kote taluk of Mysuru district for a private family holiday. Seeking a peaceful break close to nature, the couple reportedly booked out an entire riverside resort and explored the Kabini backwaters and Nagarhole National Park on jungle safari drives.
-
-Despite keeping the itinerary off the public calendar—and wearing masks during safari rides in hopes of staying low-profile—word of the family’s presence spread quickly. Short videos of the couple on a safari jeep soon began circulating online, showing Kohli initially waving politely when spotted by fellow visitors.
-
-However, the atmosphere changed sharply during highway transit between Kabini and the airport. Footage shared on social media showed crowds chasing and intercepting the family’s car, with several people hanging onto the vehicle and banging aggressively on the windows while the young children sat inside, leaving them frightened and confused.
-
-On December 27, Kohli posted a strongly worded statement on X expressing his disappointment and drawing a clear boundary between admiration and intrusion.
-
-"Stopping our car and frightening our children crosses a line. Calling it fandom doesn’t make it acceptable. My family’s safety comes first, and I’m not okay with what happened," Kohli wrote, adding an appeal for basic decency: "We should be able to take our children on a family trip and get them home safely. Please give us the space and privacy you would want for your own family."
-
-Reacting to the episode, Karnataka Deputy Chief Minister D.K. Shivakumar said local authorities and police had not been informed beforehand about Kohli’s private schedule, making it difficult to deploy protocol security along the transit route. Shivakumar remarked that crowds naturally swell around a figure of Kohli’s stature when visits remain unannounced, and welcomed the cricketer to return to Kabini with an assurance of full security and complete privacy if the state government is notified in advance.
-
-Known for its tranquil teak forests, rich elephant and leopard sightings along the Kabini riverbanks, and secluded eco-resorts bordering Nagarhole National Park, Kabini has long drawn travelers looking for quiet time away from city crowds. The incident has renewed debate across India over celebrity boundaries, responsible fan behavior, and the need to protect children’s privacy in public spaces.`,
+Elsewhere in global sport on December 31, Magnus Carlsen captured a record-extending 10th World Blitz Championship title in Istanbul, defeating Ediz Gurel in the final. Indian-origin British prodigy Bodhana Sivanandan also impressed the chess world, claiming the silver medal in her event and extending a breakout run into 2027.`,
     category: 'sports',
     coverImage: NEWS_MEDIA.kabiniSafari,
-    coverCaption: 'Early morning mist over the Kabini backwaters and Nagarhole forest corridor in Mysuru district, Karnataka.',
+    coverCaption: 'International cricket returns to Kolkata in the opening week of January 2027.',
     authorName: 'BuzyIndia Sports Desk',
-    authorRole: 'Sports & National Desk',
-    authorId: 'buzyindia-editorial',
+    authorRole: 'Sports Correspondent',
+    authorId: 'seed',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: true,
+    isFeatured: false,
+    publishedDateLabel: '01 Jan 2027',
+    createdAtMs: JAN_1_2027 - 3 * HOUR,
+    updatedAtMs: JAN_1_2027 - 3 * HOUR,
+    isSeedPreview: true,
+  },
+  {
+    id: 'pol-delimitation-commission-2027',
+    slug: 'justice-satish-chandra-sharma-delimitation-commission-new-year-2027',
+    title: 'Justice Satish Chandra Sharma Takes Charge as Delimitation Commission Chair',
+    excerpt:
+      'Retired Supreme Court judge assumes leadership of the panel tasked with redrawing parliamentary and assembly boundaries under the Delimitation Act.',
+    content: `Retired Supreme Court judge Justice Satish Chandra Sharma formally took charge as chairman of the newly constituted Delimitation Commission heading into 2027. The panel’s mandate covers reviewing and redrawing parliamentary and state assembly constituencies under the legal framework of the Delimitation Act.
+
+Constitutional observers expect vigorous engagement across states over representation formulas, demographic weightings, and timelines throughout the year. Separately, President Droupadi Murmu issued a nationwide New Year 2027 address urging unity, resilience, and shared institutional purpose as India enters the new calendar year.`,
+    category: 'politics',
+    coverImage: NEWS_MEDIA.indiaParliament,
+    coverCaption: 'Boundary review and federalism debates are set to shape India’s political calendar.',
+    authorName: 'BuzyIndia Politics Desk',
+    authorRole: 'Policy & Governance',
+    authorId: 'seed',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '01 Jan 2027',
+    createdAtMs: JAN_1_2027 - 4 * HOUR,
+    updatedAtMs: JAN_1_2027 - 4 * HOUR,
+    isSeedPreview: true,
+  },
+  {
+    id: 'fin-jobs-ai-gcc-real-estate-2027',
+    slug: 'india-jobs-ai-impact-gcc-boom-real-estate-84m-sqft-2027',
+    title: 'India’s AI Jobs & Real Estate Reset: 2,100+ GCCs Drive Record 84M Sq. Ft. Office Leasing',
+    excerpt:
+      'While legacy IT fresher hiring cooled, AI/ML demand surged up to 60% and Global Capability Centres lifted prime office rents to ₹97/sq.ft.',
+    content: `India’s white-collar economy closed 2026 in the middle of its deepest structural shift in two decades. Traditional permanent IT hiring moderated to roughly 3%–4.3%, while contractual specialist staffing climbed past 10% and AI/ML recruitment surged 29% to 60% across Agentic AI engineering, ML architecture, and data governance.
+
+The undisputed engine behind that hiring pivot is the Global Capability Centre (GCC) ecosystem. India now hosts more than 2,100 GCCs employing over 2 million professionals, with roughly 60% to 64% of new mandates requiring AI, advanced data, cloud, or cybersecurity expertise. Bengaluru holds roughly 28%–30% of net tech additions, Hyderabad leads major-metro acceleration, and Tier-2 hubs such as Coimbatore, Jaipur, Kochi, Ahmedabad, and Vadodara grew 23%–35% year-on-year.
+
+Commercial real estate mirrored the GCC boom. Gross Grade-A office leasing climbed to an all-time peak of 81 to 84 million sq. ft. in 2026, with GCCs accounting for 42%–44% of absorption and average rents rising 6%–12% YoY to roughly ₹97 per sq. ft. per month. Meanwhile, housing entered late-cycle consolidation near 400,000 units sold (+1%–2% YoY) even as average prices rose 5%–9% — led by Bengaluru (+9%) and luxury corridors in Gurugram and Noida.`,
+    category: 'financial',
+    coverImage: NEWS_MEDIA.techEconomy,
+    coverCaption: 'Full city-by-city jobs and property data are available in our India Trends 2026 report.',
+    authorName: 'BuzyIndia Economy Desk',
+    authorRole: 'Work & Real Estate',
+    authorId: 'seed',
     readTimeMinutes: 4,
     status: 'published',
     isTrending: true,
     isFeatured: false,
-    publishedDateLabel: '27 Dec 2026',
-    createdAtMs: 1798371000000,
-    updatedAtMs: 1798371000000,
+    publishedDateLabel: '01 Jan 2027',
+    createdAtMs: JAN_1_2027 - 5 * HOUR,
+    updatedAtMs: JAN_1_2027 - 5 * HOUR,
     isSeedPreview: true,
   },
   {
-    id: 'spt-india-sri-lanka-t20i',
-    slug: 'india-leads-sri-lanka-t20i-series-2-0-heading-to-pune',
-    title: 'India Take Unassailable 2-0 Lead Over Sri Lanka Ahead of Pune T20I Finale',
+    id: 'cur-gurez-avalanche-uidai-update-2027',
+    slug: 'kashmir-gurez-avalanche-rescue-uidai-free-aadhaar-update-2027',
+    title: 'Gurez Avalanche Rescue Continues in J&K; UIDAI Keeps Online Aadhaar Updates Free',
     excerpt:
-      'Ishan Kishan’s brisk 82 sealed the second T20I by 30 runs as teenage hitter Vaibhav Sooryavanshi closes in on 100 T20 sixes for 2026.',
-    content: `Team India carry a commanding 2-0 series advantage into the third and final T20I against Sri Lanka in Pune after delivering a composed 30-run win in the second contest.
+      'Emergency teams battle steep snow conditions in Kashmir while citizens receive extended access to free online document updates on mAadhaar.',
+    content: `Rescue and relief agencies continued emergency operations in Jammu and Kashmir’s Gurez sector following a severe avalanche that struck a remote mountain village, prompting high-altitude weather advisories across northern districts. Local administration teams prioritized road clearance, medical evacuation, and winter shelter support.
 
-Ishan Kishan anchored the victory with a fluent 82 off the front foot, setting up a decisive middle-overs surge before India’s bowlers squeezed the chase cleanly under lights. Young sensation Vaibhav Sooryavanshi heads into the finale needing just one more maximum to register 100 T20 sixes in the 2026 calendar year.
+In civic services news, the Unique Identification Authority of India (UIDAI) confirmed that online Aadhaar document and detail updates remain free of cost via the official mAadhaar and myAadhaar portals, encouraging residents to keep identity proofs current without visiting service centres.`,
+    category: 'current',
+    coverImage: NEWS_MEDIA.travelScenic,
+    coverCaption: 'Northern high-altitude districts remain on winter weather alert into early January.',
+    authorName: 'BuzyIndia National Desk',
+    authorRole: 'Civic & Disasters',
+    authorId: 'seed',
+    readTimeMinutes: 2,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: JAN_1_2027 - 6 * HOUR,
+    updatedAtMs: JAN_1_2027 - 6 * HOUR,
+    isSeedPreview: true,
+  },
+  {
+    id: 'spt-vaibhav-google-search-sweep-2027',
+    slug: 'vaibhav-sooryavanshi-tops-google-india-search-cricketers-sweep-2027',
+    title: 'Cricketers Sweep All 10 Most-Searched People Spots in India as Vaibhav Sooryavanshi Leads Again',
+    excerpt:
+      'The 15-year-old prodigy held #1 for a second straight year ahead of Manav Suthar and Raghu Sharma in Google’s 2026 Year in Search.',
+    content: `In a striking snapshot of Indian public curiosity, cricketers occupied every single spot inside the top 10 most-searched personalities in India for 2026. Fifteen-year-old batting sensation Vaibhav Sooryavanshi claimed the #1 ranking for the second consecutive year following an Under-19 World Cup title, an IPL Orange Cap campaign with Rajasthan Royals, and his senior debut.
 
-Sri Lanka face injury concerns before the final outing with pacers Dushmantha Chameera and Binura Fernando sidelined, while India also keep a close eye on conditioning updates ahead of January’s five-match Test series against Australia.`,
+He was also the lone Indian to break into Google’s global top 10 most-searched athletes. Domestic and franchise standouts Manav Suthar (#2) and Raghu Sharma (#3) followed closely behind, alongside Kartik Sharma, Praful Hinge, and Australian all-rounder Cooper Connolly.
+
+Across overall trending queries, daily finances topped culture: ‘Gold Rate Today’ claimed #1 nationwide ahead of the IPL, WPL, FIFA World Cup, NPCI, ‘Silver Rate Today’, Google Gemini, and Claude.`,
     category: 'sports',
     coverImage: NEWS_MEDIA.sportsStadium,
-    coverCaption: 'Floodlit stadium energy ahead of the year-end white-ball finale in Pune.',
-    authorName: 'Siddharth Menon',
-    authorRole: 'Sports Bureau',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 4,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '27 Dec 2026',
-    createdAtMs: 1798353000000,
-    updatedAtMs: 1798353000000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'spt-aiff-domestic-football-2026',
-    slug: 'praful-patel-returns-as-aiff-president-amid-finance-review',
-    title: 'Indian Football Enters Restructuring Phase as AIFF Addresses Fiscal Shortfall',
-    excerpt:
-      'Newly elected president Praful Patel outlines recovery steps while the Indian Women’s League delivers tight mid-season contests.',
-    content: `Indian football is confronting a pivotal administrative reset after Praful Patel returned as President of the All India Football Federation for the 2026–2030 term, immediately flagging a financial shortfall of roughly ₹51.8 crore tied to earlier international friendlies.
-
-Domestic league restructuring remains under close watch following Mohammedan Sporting Club’s withdrawal from the Indian Football League amid unpaid dues and mounting balance-sheet stress.
-
-On the pitch, women’s domestic football provided brighter headlines, led by Kickstart FC Karnataka’s spirited 3-2 comeback victory over HOPS FC in the Indian Women’s League.`,
-    category: 'sports',
-    coverImage: NEWS_MEDIA.sportsStadium,
-    coverCaption: 'Domestic federations enter a crucial governance cycle ahead of 2027.',
-    authorName: 'Siddharth Menon',
-    authorRole: 'Sports Bureau',
-    authorId: 'buzyindia-editorial',
+    coverCaption: 'Breakout young cricketers dominated India’s digital attention throughout 2026.',
+    authorName: 'BuzyIndia Sports Desk',
+    authorRole: 'Cricket & Trends',
+    authorId: 'seed',
     readTimeMinutes: 3,
     status: 'published',
     isTrending: false,
     isFeatured: false,
-    publishedDateLabel: '25 Dec 2026',
-    createdAtMs: 1798230000000,
-    updatedAtMs: 1798230000000,
-    isSeedPreview: true,
-  },
-
-  // LIFESTYLE (2)
-  {
-    id: 'lif-quiet-luxury-urban-india',
-    slug: 'why-urban-india-is-choosing-quiet-craft-over-viral-trends',
-    title: 'Why Urban Indian Homes and Wardrobes Are Choosing Quiet Craft Over Viral Trends',
-    excerpt:
-      'Fatigue with rapid micro-trends is nudging younger buyers toward handloom textiles, lasting furniture, and calmer screen-free routines.',
-    content: `Across apartments in Bengaluru, Mumbai, and Pune, a softer aesthetic is quietly replacing loud internet-driven interiors. Instead of fast-cycle decor built solely for short-form reels, homeowners are prioritizing natural teak, breathable linen, matte ceramics, and pieces that age gracefully.
-
-Retailers report similar shifts in everyday fashion: fewer logo-heavy impulse buys and stronger loyalty to independent Indian labels producing small-batch cottons, block prints, and well-cut workwear.
-
-Design editors note that the shift reflects both practical economics and emotional fatigue. After years of algorithm-fuelled hype, thoughtful durability and calm living spaces feel genuinely refreshing.`,
-    category: 'lifestyle',
-    coverImage: NEWS_MEDIA.lifestyleLiving,
-    coverCaption: 'Sunlit natural textures, handcrafted wood, and understated palettes define modern living.',
-    authorName: 'Nandini Rao',
-    authorRole: 'Lifestyle & Design Editor',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 4,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '27 Dec 2026',
-    createdAtMs: 1798349000000,
-    updatedAtMs: 1798349000000,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: JAN_1_2027 - 7 * HOUR,
+    updatedAtMs: JAN_1_2027 - 7 * HOUR,
     isSeedPreview: true,
   },
   {
-    id: 'lif-data-driven-daily-habits',
-    slug: 'clean-label-groceries-and-protein-tracking-shape-daily-routines',
-    title: 'Clean-Label Pantries and Mindful Tracking Reshape Everyday Urban Routines',
+    id: 'ent-dune3-air-india-ott-2027',
+    slug: 'dune-part-three-china-air-india-event-logistics-ott-jan-2027',
+    title: 'Air India Launches ‘Event Logistics’ Cargo Arm; ‘Dune: Part Three’ & Fresh OTT Titles Open 2027',
     excerpt:
-      'More households are reading ingredient panels closely, trading ultra-processed snacks for simpler daily meals and steady sleep habits.',
-    content: `Everyday wellness in Indian cities has moved decisively beyond January gym pledges. Grocery apps and neighborhood stores alike report surging interest in short ingredient lists, roasted snacks with meaningful protein, and beverages free of excessive added sugar.
+      'A dedicated live-concert and film cargo service kicks off alongside international cinema releases and India’s most-searched films of 2026.',
+    content: `Air India unveiled a dedicated domestic cargo vertical called ‘Event Logistics’ on December 31 to handle complex gear transport for stadium concerts, touring productions, sporting events, and large-scale film shoots across India. Industry promoters welcomed the move as India’s live-entertainment calendar continues expanding beyond Mumbai and Delhi.
 
-Alongside pantry swaps, simple weekly rhythms—consistent sleep windows, midday walking breaks, and tech-free Sunday mornings—are outlasting rigid extreme challenges.
+Globally, Denis Villeneuve’s ‘Dune: Part Three’ opened in mainland China on December 31, taking third place on day one after clearing final review hurdles. Back home, streaming platforms ushered in January 1 with new releases led by ‘The Twin’ and ‘Mayan: Chapter 1’.
 
-Behavioral coaches suggest that tracking a single habit gently, rather than measuring every minute of the day, leads to far more sustainable lifestyle improvements into the new year.`,
-    category: 'lifestyle',
-    coverImage: NEWS_MEDIA.lifestyleLiving,
-    coverCaption: 'Calm daily rituals at home are gaining popularity over fast-paced trend cycles.',
-    authorName: 'Nandini Rao',
-    authorRole: 'Lifestyle & Design Editor',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 3,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '24 Dec 2026',
-    createdAtMs: 1798180000000,
-    updatedAtMs: 1798180000000,
-    isSeedPreview: true,
-  },
-
-  // ENTERTAINMENT (2)
-  {
-    id: 'ent-cinema-ott-2026-shifts',
-    slug: 'how-sharp-writing-and-audience-reviews-remade-cinema-in-2026',
-    title: 'How Sharp Writing and Word-of-Mouth Reviews Remade Indian Cinema and OTT in 2026',
-    excerpt:
-      'Big-screen spectacles kept multiplexes busy while regional crime dramas and grounded slice-of-life stories powered streaming loyalty.',
-    content: `The entertainment calendar of 2026 underscored a decisive truth for studios and streaming platforms alike: packaging alone no longer guarantees opening-weekend success. Instant audience reactions across digital feeds can lift a modest, sharply written film within hours—or cool hype around a bloated release just as fast.
-
-While theatrical exhibitors still leaned on large-scale event cinema built for shared big-screen viewing, OTT platforms pivoted away from buying high-volume catalogs toward tighter slates of regional thrillers, investigative docu-series, and intimate character dramas.
-
-Critics point to growing audience appetite for unfamiliar backdrops across Malayalam, Tamil, Marathi, Bengali, and independent Hindi storytelling as the healthiest creative signal heading into 2027.`,
+Google’s annual film search rankings meanwhile underscored massive anticipation around sequels and mythological spectacles — led by ‘Dhurandhar: The Revenge’, ‘Ramayana: Part 1’, ‘Jailer 2’, ‘Toxic’, and ‘Hanuman Ansh’.`,
     category: 'entertainment',
     coverImage: NEWS_MEDIA.entertainmentCinema,
-    coverCaption: 'Festival screenings and independent releases drew vocal word-of-mouth audiences throughout 2026.',
-    authorName: 'Aarav Chatterjee',
-    authorRole: 'Culture & Entertainment',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 4,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '27 Dec 2026',
-    createdAtMs: 1798346000000,
-    updatedAtMs: 1798346000000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'ent-year-end-festival-watchlist',
-    slug: 'winter-film-festivals-spotlight-regional-storytellers',
-    title: 'Winter Film Festivals Put Spotlight on Debut Directors and Restored Classics',
-    excerpt:
-      'Packed auditoriums in southern and western India celebrate slow-burn dramas, archival restorations, and live score screenings.',
-    content: `From coastal art-house theaters to multiplex retrospectives, India’s winter festival season has drawn unusually strong younger attendance drawn to restored classics, debut features, and post-screening Q&A conversations.
-
-Programmers note that communal viewing without constant phone notifications is regaining appeal among cinephiles tired of endless scrolling through home-screen thumbnails.
-
-Several acclaimed festival titles are slated for staggered theatrical and digital releases during the first quarter of 2027.`,
-    category: 'entertainment',
-    coverImage: NEWS_MEDIA.entertainmentCinema,
-    coverCaption: 'Independent cinema halls remain vibrant meeting places for festival audiences.',
-    authorName: 'Aarav Chatterjee',
-    authorRole: 'Culture & Entertainment',
-    authorId: 'buzyindia-editorial',
+    coverCaption: 'Live tours, theatrical sequels, and OTT premieres kick off India’s 2027 cultural slate.',
+    authorName: 'BuzyIndia Culture Desk',
+    authorRole: 'Cinema & Streaming',
+    authorId: 'seed',
     readTimeMinutes: 3,
     status: 'published',
     isTrending: false,
     isFeatured: false,
-    publishedDateLabel: '24 Dec 2026',
-    createdAtMs: 1798170000000,
-    updatedAtMs: 1798170000000,
+    publishedDateLabel: '01 Jan 2027',
+    createdAtMs: JAN_1_2027 - 8 * HOUR,
+    updatedAtMs: JAN_1_2027 - 8 * HOUR,
     isSeedPreview: true,
   },
-
-  // FOOD (2)
   {
-    id: 'food-hyper-regional-indian-menus',
-    slug: 'hyper-regional-cuisines-and-swicy-flavors-lead-indian-dining',
-    title: 'Hyper-Regional Menus and Artisanal Indian Ingredients Redefine Dining Out',
+    id: 'fod-swiggy-zomato-orders-2027',
+    slug: 'swiggy-zomato-annual-food-orders-biryani-coffee-gulab-jamun-2027',
+    title: 'Swiggy & Zomato Wrap: Biryani Hits 230M+ Combined Orders as Coffee Edges Tea',
     excerpt:
-      'Chefs trade generic pan-Indian checklists for Himalayan comfort plates, Northeast ferments, single-origin cacao, and bright sweet-spicy pairings.',
-    content: `Across contemporary Indian dining rooms, the broad label of "pan-Indian cuisine" is giving way to far more specific regional storytelling. Diners are seeking out high-altitude Ladakhi broths, smoked and fermented Northeast Indian condiments, coastal Konkan plates, and heirloom millets cooked with modern precision.
+      'Annual delivery data shows Hyderabad still rules chicken biryani, Gulab Jamun leads sweets, and Dubai-style chocolate and matcha boomed.',
+    content: `India’s online food appetite stayed unmistakable in the latest annual wraps from Zomato and Swiggy. Biryani remained the undisputed champion across both apps — recording roughly 12.6 crore (126 million) orders on Zomato and 106.8 million orders on Swiggy (nearly 3.9 plates every second). On Swiggy, six chicken biryanis were ordered for every vegetarian serving, and Hyderabad easily held its crown as India’s biryani capital.
 
-Flavor menus also show a clear tilt toward "swicy" combinations—balancing jaggery, honey, or kokum sweetness with bold Coorg black pepper, Andhra chili, or roasted garlic heat.
+Staples and late-night indulgences filled out the rest of the cart. Burgers, pizzas, dosa, and idli drove everyday volumes, while Bengaluru and Chennai led crisp South Indian breakfast and dinner orders. Between 3 PM and 7 PM, samosas, vada pav, and beverage pairings surged.
 
-Equally notable is kitchen transparency. With guests paying closer attention to sourcing and hygiene, restaurants are proudly naming homegrown cheese makers, local mushroom farms, and estate coffee roasters right on their menus.`,
+Perhaps the biggest cultural twist came from Zomato’s beverage ledger, where coffee orders narrowly edged past traditional tea. Gulab Jamun led classic desserts, while viral trends — led by Dubai-style chocolates, matcha tiramisu, boba tea, and Korean bowls — multiplied across metros after 11 PM.`,
     category: 'food',
     coverImage: NEWS_MEDIA.foodCulinary,
-    coverCaption: 'Seasonal vegetables, artisanal flatbreads, and brass tableware celebrating regional kitchens.',
-    authorName: 'Divya Krishnan',
-    authorRole: 'Food & Culinary Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 4,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '27 Dec 2026',
-    createdAtMs: 1798343000000,
-    updatedAtMs: 1798343000000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'food-nostalgic-functional-drinks',
-    slug: 'kokum-jeera-and-functional-snacks-transform-indian-shelves',
-    title: 'From Sparkling Kokum to Protein Namkeen, Nostalgic Flavors Get a Lighter Upgrade',
-    excerpt:
-      'Beverage makers and family snack brands modernize classic coolers and tea-time staples for health-conscious everyday shoppers.',
-    content: `Supermarket beverage coolers and neighborhood cafes are rediscovering classic Indian flavors—jeera water, spiced buttermilk, tender coconut infusions, and tart kokum—packaged in low-sugar sparkling formats that compete easily with global sodas.
-
-In the snack aisle, crunchy nostalgic favorites like roasted makhana, chana, and spiced puffs are increasingly fortified with plant protein and baked rather than deep-fried.
-
-Culinary historians note that the strongest hits succeed not by hiding tradition, but by keeping familiar comfort tastes intact with lighter modern execution.`,
-    category: 'food',
-    coverImage: NEWS_MEDIA.foodCulinary,
-    coverCaption: 'Everyday regional staples continue to inspire modern kitchens and pantries.',
-    authorName: 'Divya Krishnan',
-    authorRole: 'Food & Culinary Desk',
-    authorId: 'buzyindia-editorial',
+    coverCaption: 'Regional classics and viral global desserts shared India’s delivery spotlight.',
+    authorName: 'BuzyIndia Food Desk',
+    authorRole: 'Dining & Culture',
+    authorId: 'seed',
     readTimeMinutes: 3,
     status: 'published',
     isTrending: false,
     isFeatured: false,
-    publishedDateLabel: '24 Dec 2026',
-    createdAtMs: 1798160000000,
-    updatedAtMs: 1798160000000,
-    isSeedPreview: true,
-  },
-
-  // HEALTH (2)
-  {
-    id: 'hlth-precision-oncology-food-medicine',
-    slug: 'precision-immunotherapy-and-food-as-medicine-lead-2026-health',
-    title: 'Precision Cancer Immunotherapy and Food-as-Medicine Pilots Mark a Defining Year in Health',
-    excerpt:
-      'Clinicians celebrate targeted oncology breakthroughs alongside growing hospital programs pairing nutrition plans with chronic disease care.',
-    content: `Medical researchers looking back across 2026 highlight a sharp acceleration in precision care—especially therapies that recruit the body’s own immune system to target stubborn cancers with lower collateral toxicity.
-
-Expanded immunotherapy regimens have allowed selected patients with specific rectal cancers to achieve remission without aggressive chemotherapy or surgery, while personalized mRNA cancer vaccine trials reported encouraging declines in melanoma recurrence risk.
-
-Equally influential in everyday clinics is the "Food as Medicine" movement. Major health organizations and public programs increasingly treat tailored produce prescriptions and whole-food dietary support as structured tools alongside conventional medication for diabetes and cardiovascular health.`,
-    category: 'health',
-    coverImage: NEWS_MEDIA.healthWellness,
-    coverCaption: 'Preventive care, daylight movement, and daily nutrition anchor modern wellness thinking.',
-    authorName: 'Dr. Arvind Subramanian',
-    authorRole: 'Health & Science Contributor',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 5,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '27 Dec 2026',
-    createdAtMs: 1798339000000,
-    updatedAtMs: 1798339000000,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: JAN_1_2027 - 9 * HOUR,
+    updatedAtMs: JAN_1_2027 - 9 * HOUR,
     isSeedPreview: true,
   },
   {
-    id: 'hlth-preventive-biomarkers-sleep',
-    slug: 'preventive-diagnostics-and-sleep-health-gain-momentum',
-    title: 'Preventive Bloodwork and Metabolic Monitoring Move Into Mainstream Indian Healthcare',
+    id: 'lif-germany-sick-leave-debate-2027',
+    slug: 'viral-work-culture-debate-india-corporate-sick-leave-2027',
+    title: 'Viral Sick-Leave Story Sparks Renewed Debate on Indian Office Culture Entering 2027',
     excerpt:
-      'Patients increasingly schedule early vitamin, insulin-resistance, and heart-risk screenings while clinicians stress supervised medication use.',
-    content: `Diagnostic networks across India report steady growth in preventive health packages focused on long-term healthspan rather than reactive sick-care visits. Younger adults are checking HbA1c, vitamin D, lipid subfractions, and inflammation markers years earlier than previous generations.
+      'An Indian professional working in Germany described being sent home with a fever for paid rest, reigniting conversations on burnout and boundaries.',
+    content: `A viral social media account closed 2026 by putting corporate work norms back in the spotlight across India. An Indian professional living in Germany wrote about showing up to her office with a high fever — only for her manager to immediately send her home with paid sick leave and zero guilt.
 
-At the same time, doctors emphasize medical supervision around widely discussed GLP-1 metabolic treatments, urging patients to combine prescribed therapies with resistance exercise and adequate protein intake rather than chasing unsupervised shortcuts.
+The post drew tens of thousands of reactions from Indian professionals comparing presenteeism, late-night chat expectations, and leave stigma at home against European workplace protections. HR leaders responding to the thread noted that younger Indian hires and Global Capability Centres are increasingly weighing psychological safety and clear recovery policies alongside base pay.
 
-Experts agree that basics remain irreplaceable: seven to eight hours of consistent sleep, brisk daily walking, and minimally processed meals deliver compounding health returns at every age.`,
-    category: 'health',
-    coverImage: NEWS_MEDIA.healthWellness,
-    coverCaption: 'Consistent rest, hydration, and light morning stretching remain core pillars of healthspan.',
-    authorName: 'Dr. Arvind Subramanian',
-    authorRole: 'Health & Science Contributor',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 4,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '23 Dec 2026',
-    createdAtMs: 1798120000000,
-    updatedAtMs: 1798120000000,
-    isSeedPreview: true,
-  },
-
-  // TRAVEL (2)
-  {
-    id: 'trv-slow-travel-western-ghats',
-    slug: 'slow-road-trips-and-misty-western-ghats-lead-winter-travel',
-    title: 'Slow Road Trips and Misty Western Ghats Estates Top India’s Winter Travel Maps',
-    excerpt:
-      'Travelers swap rushed monument checklists for scenic hill drives, estate homestays, independent bookshops, and regional breakfast trails.',
-    content: `Winter travel across southern and western India is leaning decisively toward slower pacing. Rather than packing five attractions into a single hurried afternoon, road-trippers are spending unhurried weekends inside mist-wrapped coffee and tea estates across Coorg, Chikmagalur, Munnar, and the Nilgiris.
-
-Boutique homestays report higher demand for early-morning estate walks, wood-fired regional dinners, and quiet reading verandas with dependable daylight rather than noisy resort schedules.
-
-Destination planners say off-peak weekday trips between January and March offer calmer ridge roads, crisp sunrise skies, and warmer connections with local artisans and growers.`,
-    category: 'travel',
-    coverImage: NEWS_MEDIA.travelScenic,
-    coverCaption: 'Golden sunrise over mist-draped Western Ghats tea estates in southern India.',
-    authorName: 'Tanvi Joshi',
-    authorRole: 'Travel & Journeys Desk',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 4,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '27 Dec 2026',
-    createdAtMs: 1798336000000,
-    updatedAtMs: 1798336000000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'trv-snack-tourism-heritage-walks',
-    slug: 'culinary-street-trails-and-neighborhood-walks-grow-in-2026',
-    title: 'How Culinary Street Trails and Atmospheric Neighborhood Walks Are Driving Domestic Trips',
-    excerpt:
-      'From Old Delhi breakfast alleys to coastal bakeries, food-first itineraries have become one of India’s fastest-growing weekend escapes.',
-    content: `Short weekend getaways are increasingly mapped around meals rather than hotel pools. Dedicated culinary itineraries—guiding visitors through Old Delhi winter specialties, Ahmedabad night markets, Kolkata heritage sweet shops, and Mysuru coffee roasters—are drawing solo travelers and families alike.
-
-Local walking guides note that early-morning tours reveal a gentler side of historic quarters, blending architecture, family recipes passed across generations, and unhurried storytelling.
-
-For travelers planning 2027 escapes, checking local harvest seasons and regional festivals turns an ordinary weekend trip into a deeply memorable cultural journey.`,
-    category: 'travel',
-    coverImage: NEWS_MEDIA.travelScenic,
-    coverCaption: 'Scenic hill routes and food-led weekend loops continue to grow in popularity.',
-    authorName: 'Tanvi Joshi',
-    authorRole: 'Travel & Journeys Desk',
-    authorId: 'buzyindia-editorial',
+As major Indian cities stepped into 2027 with New Year light shows and record public turnouts, balancing ambition with sustainable rest emerged as one of the sharpest lifestyle conversations of the season.`,
+    category: 'lifestyle',
+    coverImage: NEWS_MEDIA.lifestyleLiving,
+    coverCaption: 'Workplace boundaries and sustainable rest are shaping urban lifestyle debates.',
+    authorName: 'BuzyIndia Lifestyle Desk',
+    authorRole: 'Modern Living',
+    authorId: 'seed',
     readTimeMinutes: 3,
     status: 'published',
     isTrending: false,
     isFeatured: false,
-    publishedDateLabel: '23 Dec 2026',
-    createdAtMs: 1798100000000,
-    updatedAtMs: 1798100000000,
+    publishedDateLabel: '01 Jan 2027',
+    createdAtMs: JAN_1_2027 - 10 * HOUR,
+    updatedAtMs: JAN_1_2027 - 10 * HOUR,
     isSeedPreview: true,
   },
-
-  // BLOG & OPINION (2)
   {
-    id: 'blg-welcome-expanded-buzyindia',
-    slug: 'inside-the-new-buzyindia-news-culture-and-daily-living',
-    title: 'Editor’s Note: Why BuzyIndia Now Brings News, Culture, Food, Health, and Travel Together',
+    id: 'hlt-preventive-rest-checklist-2027',
+    slug: 'preventive-health-reset-recovery-digital-stress-2027',
+    title: 'The 2027 Preventive Health Reset: Why Sleep, Recovery & Basic Screenings Beat Hype',
     excerpt:
-      'Good daily reading spans more than market tickers and politics—here is our blueprint for clear, grounded journalism and independent blogging.',
-    content: `Most people’s days are not neatly divided into a single subject. You might check the Nifty opening and policy headlines at breakfast, read about a regional film or cricket finale at lunch, and look up a calm weekend drive or wholesome dinner recipe by evening.
+      'Clinicians advise anchoring New Year health goals on consistent sleep, fever recovery, and annual blood panels rather than short-lived trends.',
+    content: `Heading into 2027, preventive physicians across Indian metros are urging patients to trade extreme January resets for four durable habits: consistent sleep windows, respectful recovery during viral fevers, daily walking after meals, and baseline annual screenings covering HbA1c, lipid profile, blood pressure, vitamin D, and thyroid markers.
 
-That is why we expanded BuzyIndia beyond fast bulletins into eleven curated desks spanning Current Affairs, Financial News, Politics, World, Sports, Lifestyle, Entertainment, Food, Health, Travel, and Blog & Opinion.
+Digital friction also plays an underestimated role in everyday stress — highlighted this week when an internal ICICI Bank app glitch briefly locked customers out before service was restored, reminding households to keep calm backup buffers and step away from constant screen refreshing.
 
-We also stepped back from noisy "breaking" banners that turn every minor alert into an emergency. Instead, every story aims to stay clear, well-edited, and respectful of your reading time.
+Doctors emphasize that sustainable health gains rarely depend on costly supplements; steady movement, modest evening meals, and taking genuine rest days deliver far stronger returns across a full year.`,
+    category: 'health',
+    coverImage: NEWS_MEDIA.healthWellness,
+    coverCaption: 'Simple annual checkups and recovery habits outperform short-lived New Year plans.',
+    authorName: 'BuzyIndia Health Desk',
+    authorRole: 'Preventive Wellness',
+    authorId: 'seed',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '01 Jan 2027',
+    createdAtMs: JAN_1_2027 - 11 * HOUR,
+    updatedAtMs: JAN_1_2027 - 11 * HOUR,
+    isSeedPreview: true,
+  },
+  {
+    id: 'trv-taj-mahal-konark-heritage-2027',
+    slug: 'india-most-visited-monuments-taj-mahal-konark-qutub-2027',
+    title: 'Taj Mahal Leads India’s Heritage Tourism With 5.35M Domestic Visits; Konark & Delhi Sites Surge',
+    excerpt:
+      'Official ASI figures confirm Agra’s icon still tops both domestic and foreign visitors, followed by Konark Sun Temple, Qutub Minar, and Red Fort.',
+    content: `India’s centrally protected heritage landmarks continue drawing massive crowds across both domestic and international circuits. Official tourism and Archaeological Survey of India (ASI) figures confirm the Taj Mahal in Agra remains #1 by a wide margin, recording roughly 5.35 million (53.5 lakh) domestic visitors and more than 548,000 foreign visits.
 
-Whether you stop by for five minutes in the morning or linger over a weekend essay, thank you for reading and helping shape this next chapter of BuzyIndia.`,
+Konark’s Sun Temple in Odisha stood out as the #2 domestic draw with over 3.4 million visits, highlighting growing east-coast heritage demand. New Delhi’s Qutub Minar (#3) and Red Fort (#4), Maharashtra’s Ellora Caves (#5), Agra Fort (#6 — #2 nationally for foreign tourists at 227,000+), and Hyderabad’s Golconda Fort (#7) rounded out the core rankings.
+
+At the state level, Uttar Pradesh continued dominating domestic tourism — lifted by both heritage magnets and massive spiritual travel including the Prayagraj Maha Kumbh — while Maharashtra, West Bengal, Delhi, and Rajasthan anchored foreign itineraries.`,
+    category: 'travel',
+    coverImage: NEWS_MEDIA.travelScenic,
+    coverCaption: 'Domestic travelers are expanding beyond classic stops toward Konark, Ellora, and Golconda.',
+    authorName: 'BuzyIndia Travel Desk',
+    authorRole: 'Heritage & Destinations',
+    authorId: 'seed',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '31 Dec 2026',
+    createdAtMs: JAN_1_2027 - 12 * HOUR,
+    updatedAtMs: JAN_1_2027 - 12 * HOUR,
+    isSeedPreview: true,
+  },
+  {
+    id: 'blg-india-entering-2027-ledger',
+    slug: 'closing-2026-gold-ai-jobs-biryani-and-cities-2027',
+    title: 'What India’s 2026 Data Really Tells Us Entering 2027',
+    excerpt:
+      'When gold rates beat Bollywood in search, GCCs outpaced IT giants, and Tier-2 hubs boomed, everyday India quietly wrote a new playbook.',
+    content: `Strip away the noise of 2026 and the hard numbers tell a remarkably grounded story about where India is heading in 2027. Households checked ‘Gold Rate Today’ more than any movie trailer or political headline. Equity investors rewarded cash-generating exchanges, hospitals, and pharma while repricing legacy tech. Young savers watched silver whip up and back down in a single cycle.
+
+Inside offices, AI stopped being a slide-deck buzzword and began reshaping career ladders — creating intense demand for specialists inside 2,100+ Global Capability Centres while tightening the path for generic coding roles. Real estate quietly followed those paychecks, lifting Grade-A office leasing to a record 81–84 million sq. ft. and nudging fast-growing hubs like Hyderabad and Tier-2 cities squarely into the national conversation.
+
+Yet some rituals barely budged: India still watched cricket obsessively, visited the Taj Mahal by the millions, ordered biryani more than 230 million times across Zomato and Swiggy, and debated how to build healthier workplaces. That mix of ambition, pragmatism, and familiarity is the real starting line for 2027.`,
     category: 'blog',
     coverImage: NEWS_MEDIA.editorialBlog,
-    coverCaption: 'Notes and morning editions from the BuzyIndia editorial desk.',
-    authorName: 'Adarsha Editorial Desk',
-    authorRole: 'Editor’s Note · Blog',
-    authorId: 'buzyindia-editorial',
+    coverCaption: 'Explore our dedicated India Trends 2026 page for every table and ranking.',
+    authorName: 'BuzyIndia Editorial Desk',
+    authorRole: 'Essay & Commentary',
+    authorId: 'seed',
     readTimeMinutes: 3,
     status: 'published',
     isTrending: false,
     isFeatured: false,
-    publishedDateLabel: '27 Dec 2026',
-    createdAtMs: 1798350000000,
-    updatedAtMs: 1798350000000,
-    isSeedPreview: true,
-  },
-  {
-    id: 'blg-year-end-finance-checklist',
-    slug: 'five-calm-moves-for-your-year-end-personal-finance-checklist',
-    title: 'Five Calm Moves for Your Year-End Personal Finance and Tax Checklist',
-    excerpt:
-      'From emergency reserves to checking nominee records and health coverage, a practical notebook before the calendar turns to 2027.',
-    content: `Year-end financial housekeeping rarely requires dramatic trades. More often, households gain the largest peace of mind from reviewing quiet fundamentals that drift during busy months.
-
-Start by checking your emergency reserve: keeping six months of essential living expenses in liquid, low-volatility instruments prevents forced selling during unexpected medical or career transitions.
-
-Second, inspect your equity-to-debt split. Gentle rebalancing keeps your portfolio aligned with real goals rather than recent market headlines.
-
-Third, review family health insurance cover alongside rising hospital costs, and confirm nominee records across bank accounts, provident funds, and mutual fund folios before January begins.`,
-    category: 'blog',
-    coverImage: NEWS_MEDIA.financialMarkets,
-    coverCaption: 'Measured annual planning outlasts reactive market swings.',
-    authorName: 'Rohan Kulkarni',
-    authorRole: 'Personal Finance Column',
-    authorId: 'buzyindia-editorial',
-    readTimeMinutes: 4,
-    status: 'published',
-    isTrending: false,
-    isFeatured: false,
-    publishedDateLabel: '25 Dec 2026',
-    createdAtMs: 1798218000000,
-    updatedAtMs: 1798218000000,
+    publishedDateLabel: '01 Jan 2027',
+    createdAtMs: JAN_1_2027 - 13 * HOUR,
+    updatedAtMs: JAN_1_2027 - 13 * HOUR,
     isSeedPreview: true,
   },
 ];

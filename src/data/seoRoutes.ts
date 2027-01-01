@@ -38,6 +38,14 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     description: 'Your personal reading list of bookmarked news reports and blog essays on BuzyIndia.',
     keywords: 'saved articles, reading list, BuzyIndia',
   },
+  '/india-trends': {
+    path: '/india-trends',
+    title: 'India Trends 2026: Searches, Food, Tourism, AI Jobs & Real Estate | BuzyIndia',
+    description:
+      'Data almanac covering India’s most searched news, cricketers, films, e-commerce purchases, Swiggy & Zomato orders, tourist monuments, AI job market shifts, and real estate.',
+    keywords:
+      'India trends 2026, most searched cricketer India, Zomato Swiggy biryani orders, Taj Mahal visitors, India AI jobs GCC, Bengaluru Hyderabad real estate',
+  },
   '/privacy-policy': {
     path: '/privacy-policy',
     title: 'Privacy Policy | BuzyIndia',

@@ -55,6 +55,11 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
+                <Link to="/india-trends" className="hover:text-[#141413] hover:underline underline-offset-4 font-medium text-[#141413]">
+                  India Trends 2026
+                </Link>
+              </li>
+              <li>
                 <Link to="/saved" className="hover:text-[#141413] hover:underline underline-offset-4">
                   Saved Reading List
                 </Link>

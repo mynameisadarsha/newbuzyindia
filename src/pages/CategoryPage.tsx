@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
 import ArticleCard, { ArticleImage } from '../components/ArticleCard';
+import FinanceMarketsSection from '../components/FinanceMarketsSection';
 import NewsletterBar from '../components/NewsletterBar';
 import { SEED_ARTICLES } from '../data/seedArticles';
 import { fetchPublishedArticles, mergeWithSeedArticles } from '../lib/newsService';
@@ -93,6 +94,8 @@ export default function CategoryPage() {
           </div>
         </div>
       </section>
+
+      {catKey === 'financial' && <FinanceMarketsSection />}
 
       <section className="py-12 lg:py-16 bg-[#faf9f6]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

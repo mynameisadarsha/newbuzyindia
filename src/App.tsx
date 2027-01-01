@@ -9,6 +9,7 @@ import CategoryPage from './pages/CategoryPage';
 import ArticlePage from './pages/ArticlePage';
 import StudioPage from './pages/StudioPage';
 import SavedPage from './pages/SavedPage';
+import IndiaTrendsPage from './pages/IndiaTrendsPage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 import TermsPage from './pages/TermsPage';
 
@@ -69,6 +70,7 @@ function AppRoutes() {
     { path: '/article/:slug', element: <ArticlePage /> },
     { path: '/studio', element: <StudioPage /> },
     { path: '/saved', element: <SavedPage /> },
+    { path: '/india-trends', element: <IndiaTrendsPage /> },
     { path: '/privacy-policy', element: <PrivacyPolicyPage /> },
     { path: '/terms-of-service', element: <TermsPage /> },
     { path: '*', element: <Navigate to="/" replace /> },
