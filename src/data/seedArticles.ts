@@ -54,32 +54,33 @@ export const LEGACY_SEED_IDS = [
   'blg-year-end-finance-checklist',
 ];
 
+const JAN_2_PM_2027 = new Date('2027-01-02T19:00:00+05:30').getTime();
 const JAN_2_2027 = new Date('2027-01-02T09:00:00+05:30').getTime();
 const JAN_1_2027 = new Date('2027-01-01T08:00:00+05:30').getTime();
 const HOUR = 60 * 60 * 1000;
 
 export const SEED_ARTICLES: ArticleRecord[] = [
-  // === 02 JAN 2027 BREAKING WORLD UPDATE ===
+  // === 02 JAN 2027 LATEST EDITION ===
   {
     id: 'wld-us-israel-iran-strikes-jan-2027',
     slug: 'us-israel-iran-strikes-irgc-retaliation-gulf-airspace-jan-2027',
-    title: 'US & Israel Launch Major Strikes Across Iran; IRGC Retaliates as Gulf Airspace Tightens',
+    title: 'US & Israel Strike Iran Nuclear Sites; Conflicting Claims Over Khamenei as Regional Toll Mounts',
     excerpt:
-      'Joint aerial and missile strikes hit Tehran, Mashhad, and Isfahan on Jan 1–2, prompting Iranian counter-strikes, embassy evacuations, and widespread flight rerouting.',
-    content: `The United States and Israel opened the first weekend of January 2027 with a major wave of joint aerial, missile, and drone strikes across multiple Iranian cities — including Tehran, Mashhad, and Isfahan — sharply escalating a conflict that had settled into a tense lull in late 2026.
+      'Joint operations hit Tehran, Mashhad, Natanz, and Fordow; Iranian state TV confirmed Saeed Jalili and Ali Bagheri Kani were killed, with no ceasefire in sight.',
+    content: `The conflict between the United States, Israel, and Iran escalated sharply through January 2, 2027, as joint aerial and missile strikes — designated Operation Covenant of Truth by the US and Operation True Alliance by Israel — targeted military command centres, nuclear infrastructure, and senior leadership sites across Tehran, Mashhad, and Kermanshah.
 
-Reports citing military officials said the renewed offensive, referred to as Operation Covenant of Truth, targeted senior leadership sites and strategic infrastructure. An underground shelter in Mashhad reportedly used by Supreme Leader Mojtaba Khamenei and senior Islamic Revolutionary Guard Corps (IRGC) commanders was among the targets struck. US President Donald Trump stated that intelligence agencies were assessing the outcome of the blasts, with confirmation expected within days. Separately, the US military confirmed dropping a GBU-43 Massive Ordnance Air Blast (MOAB) on an Iranian island used by the IRGC.
+Iranian state television confirmed that the Natanz enrichment facility and infrastructure near the Fordow plant were struck again. Separately, the US military confirmed deploying a GBU-43/B Massive Ordnance Air Blast (MOAB) against an Islamic Revolutionary Guard Corps (IRGC) facility.
 
-Iranian state media confirmed that former chief nuclear negotiator and senior security official Saeed Jalili was killed alongside members of his family during the strikes.
+Conflicting reports surrounded Iran’s Supreme Leader, Mojtaba Khamenei, following the underground compound strike in Mashhad. Israeli officials cited strong indications he may have been killed, while US President Donald Trump estimated a “50-50, maybe 70-30” chance pending 24-to-48-hour intelligence verification. Iranian state media and Foreign Minister Abbas Araghchi denied the claims, insisting Khamenei survived.
 
-In retaliation, the IRGC announced missile and drone counter-attacks aimed at US military bases and radar installations across Gulf states — including sites in Kuwait, Saudi Arabia, Qatar, and the United Arab Emirates — as well as locations in Israel, including defence facilities in Haifa, Palmachim, and the Tel Aviv region. Air-raid sirens sounded across Tel Aviv as Israel’s Home Front Command placed the country on precautionary alert.
+Iranian state television did confirm the deaths of two senior security officials: former chief nuclear negotiator Saeed Jalili and Deputy Secretary of the Supreme National Security Council Ali Bagheri Kani. Across dozens of struck provinces, Iranian officials reported nearly 100 deaths alongside injuries to civilians and military personnel.
 
-International fallout spread rapidly through aviation and diplomacy. Major carriers, including Air India and regional airlines, canceled, delayed, or rerouted services across affected airspace corridors. The UK Foreign Office temporarily evacuated remaining diplomatic staff from Iran, while British Prime Minister Andy Burnham convened emergency security talks urging diplomatic de-escalation.
+In response, Iran and regional proxies fired ballistic-missile salvos toward Israel — triggering air-raid sirens in Tel Aviv and Haifa — and targeted sites across Gulf states, while the IRGC warned of prolonged disruption in the Strait of Hormuz.
 
-President Trump claimed full responsibility for the renewed offensive and warned of overwhelming retaliation against any further strikes on regional infrastructure or US personnel, even as incoming US congressional leaders prepare to challenge the White House’s wartime strategy.`,
+No ceasefire appears imminent. President Trump and Israeli Prime Minister Gadi Eisenkot both signaled the campaign could extend further, while the UK distanced itself from renewed offensive operations and evacuated remaining embassy staff from Iran. Major airlines including Air India continued rerouting or canceling services through affected airspace.`,
     category: 'world',
     coverImage: NEWS_MEDIA.leadSummit,
-    coverCaption: 'Regional aviation, diplomacy, and energy routes face heightened alert following renewed strikes.',
+    coverCaption: 'Global diplomacy, energy transit, and Gulf aviation remain on high alert on January 2.',
     authorName: 'BuzyIndia World Desk',
     authorRole: 'International Affairs',
     authorId: 'seed',
@@ -88,8 +89,138 @@ President Trump claimed full responsibility for the renewed offensive and warned
     isTrending: true,
     isFeatured: true,
     publishedDateLabel: '02 Jan 2027',
-    createdAtMs: JAN_2_2027,
-    updatedAtMs: JAN_2_2027,
+    createdAtMs: JAN_2_PM_2027,
+    updatedAtMs: JAN_2_PM_2027,
+    isSeedPreview: true,
+  },
+  {
+    id: 'cur-modi-ccs-west-asia-gurez-toll-jan-2027',
+    slug: 'pm-modi-ccs-west-asia-gurez-avalanche-death-toll-72-jan-2027',
+    title: 'PM Modi Chairs CCS Meeting on West Asia Crisis; J&K Avalanche Death Toll Rises to 72',
+    excerpt:
+      'Cabinet Committee on Security reviewed citizen safety and shipping risks as rescue teams battled snow across Gurez Valley, Ladakh, and Ganderbal.',
+    content: `Prime Minister Narendra Modi chaired a high-level meeting of the Cabinet Committee on Security (CCS) on January 2 to assess the rapidly unfolding West Asia conflict following joint US and Israeli strikes on Iran. New Delhi voiced deep concern over regional stability and focused contingency planning on the safety of Indian citizens and seafarers, maritime trade security, and energy supply resilience — expressing readiness to support diplomatic peace efforts.
+
+Domestically, tragic news came from Jammu and Kashmir’s Gurez Valley, where intensified rescue operations across Gurez, Ganderbal, and parts of Ladakh pushed the confirmed avalanche death toll to 72 as teams recovered additional bodies from heavy snow debris.
+
+Meanwhile in New Delhi, families of young Indian men who traveled to Russia for civilian jobs — but allegedly ended up drawn into military service and lost contact — protested for a second straight day at Ramlila Maidan seeking urgent government intervention.`,
+    category: 'current',
+    coverImage: NEWS_MEDIA.travelScenic,
+    coverCaption: 'Security briefings in Delhi and Himalayan rescue efforts headlined India’s day.',
+    authorName: 'BuzyIndia National Desk',
+    authorRole: 'National Affairs',
+    authorId: 'seed',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: true,
+    isFeatured: false,
+    publishedDateLabel: '02 Jan 2027',
+    createdAtMs: JAN_2_PM_2027 - 15 * 60 * 1000,
+    updatedAtMs: JAN_2_PM_2027 - 15 * 60 * 1000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'spt-ind-vs-zim-odi-rohit-300-jan-2027',
+    slug: 'india-vs-zimbabwe-1st-odi-eden-gardens-rohit-300th-match-jan-2027',
+    title: 'India vs Zimbabwe 1st ODI Tomorrow at Eden Gardens: Shreyas Iyer Leads as Rohit Eyes 300th Cap',
+    excerpt:
+      'Zimbabwe’s first bilateral ODI tour of India in 24 years opens January 3 under VVS Laxman and Courtney Walsh, with Rohit Sharma set for a landmark outing.',
+    content: `India opens its 2027 international cricket calendar tomorrow, January 3, with the first of three day-night ODIs against Zimbabwe at Eden Gardens in Kolkata (2:00 PM IST). The series marks Zimbabwe’s first bilateral ODI tour of India in 24 years and doubles as key preparation ahead of the 2027 ICC Men’s ODI World Cup co-hosted by Zimbabwe later this year.
+
+With regular ODI captain Shubman Gill rested and head coach Gautam Gambhir focused on Border-Gavaskar Test preparations, Shreyas Iyer leads India under interim coach VVS Laxman. Zimbabwe, captained by Sikandar Raza, arrives under newly appointed head coach and West Indies pace great Courtney Walsh.
+
+Senior opener Rohit Sharma is set to play his 300th ODI match in Kolkata alongside Virat Kohli, giving Eden Gardens a celebratory backdrop. After Kolkata, the series moves to Hyderabad (January 6) and concludes at Mumbai’s Wankhede Stadium (January 9).`,
+    category: 'sports',
+    coverImage: NEWS_MEDIA.sportsStadium,
+    coverCaption: 'Eden Gardens hosts the opening match of the three-ODI series on January 3.',
+    authorName: 'BuzyIndia Sports Desk',
+    authorRole: 'Cricket Desk',
+    authorId: 'seed',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: true,
+    isFeatured: false,
+    publishedDateLabel: '02 Jan 2027',
+    createdAtMs: JAN_2_PM_2027 - 30 * 60 * 1000,
+    updatedAtMs: JAN_2_PM_2027 - 30 * 60 * 1000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'pol-delhi-ucc-panel-rozgar-mela-jan-2027',
+    slug: 'delhi-ucc-committee-ranjana-desai-71000-rozgar-mela-jan-2027',
+    title: 'Delhi Forms UCC Panel Under Justice Ranjana Desai; 71,000+ Letters Issued at 21st Rozgar Mela',
+    excerpt:
+      'The national capital began a formal review of a Uniform Civil Code as the Centre rolled out new government jobs and ₹3,900 crore in hiring incentives.',
+    content: `The Delhi government constituted a five-member expert committee on January 2 — headed by retired Supreme Court judge Justice Ranjana Prakash Desai — to examine the legal, social, and constitutional framework for potentially implementing a Uniform Civil Code (UCC) in the national capital.
+
+In parallel, Prime Minister Narendra Modi distributed more than 71,000 appointment letters to newly inducted youth across central government departments during the 21st Rozgar Mela. Alongside the drive, roughly ₹3,900 crore in incentives was disbursed under the Pradhan Mantri Viksit Bharat Rozgar Yojana (PM-VBRY), supporting more than 1.6 million first-time private-sector employees.
+
+On the political front, senior Congress leader and former Finance Minister P. Chidambaram sparked a sharp debate over the newly released MoSPI GDP back-series data, arguing the updated numbers challenge earlier political narratives comparing UPA-era and post-2014 growth rates.`,
+    category: 'politics',
+    coverImage: NEWS_MEDIA.indiaParliament,
+    coverCaption: 'Governance, employment incentives, and economic-data debates marked January 2.',
+    authorName: 'BuzyIndia Politics Desk',
+    authorRole: 'Policy & Governance',
+    authorId: 'seed',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '02 Jan 2027',
+    createdAtMs: JAN_2_PM_2027 - 45 * 60 * 1000,
+    updatedAtMs: JAN_2_PM_2027 - 45 * 60 * 1000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'ent-dubai-attractions-closed-security-jan-2027',
+    slug: 'dubai-global-village-parks-wild-wadi-closed-gulf-alerts-jan-2027',
+    title: 'Dubai Temporarily Closes Global Village, Dubai Parks & Wild Wadi Amid Regional Security Alerts',
+    excerpt:
+      'Dubai Holding paused operations at three flagship tourist attractions until further notice following Gulf airspace and security disruptions.',
+    content: `Tourism and entertainment operators across the Gulf moved into precautionary mode on January 2 following the sharp military escalation across Iran and neighbouring airspace corridors. Dubai Holding announced the immediate, temporary closure of three major attractions — Global Village, Dubai Parks and Resorts, and Wild Wadi Waterpark — until further notice.
+
+Travellers holding flights or hotel bookings through Dubai and neighbouring transit hubs have been advised to check airline advisories directly before heading to airports as schedules remain fluid.
+
+Meanwhile, industry outlook reports at the start of 2027 highlight how global streamers and Indian studios are accelerating AI-assisted localization, dubbing, and short-form vertical microdramas to keep production agile amid volatile cross-border schedules.`,
+    category: 'entertainment',
+    coverImage: NEWS_MEDIA.entertainmentCinema,
+    coverCaption: 'Regional travel and live-attraction schedules reacted swiftly to Gulf security alerts.',
+    authorName: 'BuzyIndia Culture Desk',
+    authorRole: 'Entertainment & Travel',
+    authorId: 'seed',
+    readTimeMinutes: 2,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '02 Jan 2027',
+    createdAtMs: JAN_2_PM_2027 - 60 * 60 * 1000,
+    updatedAtMs: JAN_2_PM_2027 - 60 * 60 * 1000,
+    isSeedPreview: true,
+  },
+  {
+    id: 'blg-sim-binding-big-tech-accountability-jan-2027',
+    slug: 'india-sim-binding-rules-big-tech-online-harm-warning-jan-2027',
+    title: 'New SIM-Binding Rules Take Effect as IT Minister Warns Big Tech on Online Harm',
+    excerpt:
+      'Ashwini Vaishnaw signaled strict financial and criminal accountability for platforms causing harm, while forecasting domestic messaging alternatives in 2027.',
+    content: `Fresh digital compliance standards took effect across India as the new year opened, including updated SIM-binding requirements for messaging platforms aimed at curbing cyber fraud and impersonation scams.
+
+Speaking on January 2, Union IT Minister Ashwini Vaishnaw warned major global tech companies that platforms causing online harm face strict financial and criminal consequences, stressing that citizen safety must sit ahead of corporate profit. He also forecast the rise of viable domestic Indian communication platforms by the end of 2027 as alternatives to global messaging apps.
+
+Security researchers noted that the policy push lands right as enterprises brace for a new wave of agentic AI tools — capable of booking tickets, managing accounts, and executing transactions autonomously — creating both productivity gains and sharper cybersecurity risks across 2027.`,
+    category: 'blog',
+    coverImage: NEWS_MEDIA.editorialBlog,
+    coverCaption: 'Online safety rules and agentic AI risks are setting India’s 2027 tech agenda.',
+    authorName: 'BuzyIndia Tech Desk',
+    authorRole: 'Policy & Technology',
+    authorId: 'seed',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: false,
+    isFeatured: false,
+    publishedDateLabel: '02 Jan 2027',
+    createdAtMs: JAN_2_PM_2027 - 75 * 60 * 1000,
+    updatedAtMs: JAN_2_PM_2027 - 75 * 60 * 1000,
     isSeedPreview: true,
   },
   {
