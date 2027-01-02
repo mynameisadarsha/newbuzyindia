@@ -54,10 +54,77 @@ export const LEGACY_SEED_IDS = [
   'blg-year-end-finance-checklist',
 ];
 
+const JAN_2_2027 = new Date('2027-01-02T09:00:00+05:30').getTime();
 const JAN_1_2027 = new Date('2027-01-01T08:00:00+05:30').getTime();
 const HOUR = 60 * 60 * 1000;
 
 export const SEED_ARTICLES: ArticleRecord[] = [
+  // === 02 JAN 2027 BREAKING WORLD UPDATE ===
+  {
+    id: 'wld-us-israel-iran-strikes-jan-2027',
+    slug: 'us-israel-iran-strikes-irgc-retaliation-gulf-airspace-jan-2027',
+    title: 'US & Israel Launch Major Strikes Across Iran; IRGC Retaliates as Gulf Airspace Tightens',
+    excerpt:
+      'Joint aerial and missile strikes hit Tehran, Mashhad, and Isfahan on Jan 1–2, prompting Iranian counter-strikes, embassy evacuations, and widespread flight rerouting.',
+    content: `The United States and Israel opened the first weekend of January 2027 with a major wave of joint aerial, missile, and drone strikes across multiple Iranian cities — including Tehran, Mashhad, and Isfahan — sharply escalating a conflict that had settled into a tense lull in late 2026.
+
+Reports citing military officials said the renewed offensive, referred to as Operation Covenant of Truth, targeted senior leadership sites and strategic infrastructure. An underground shelter in Mashhad reportedly used by Supreme Leader Mojtaba Khamenei and senior Islamic Revolutionary Guard Corps (IRGC) commanders was among the targets struck. US President Donald Trump stated that intelligence agencies were assessing the outcome of the blasts, with confirmation expected within days. Separately, the US military confirmed dropping a GBU-43 Massive Ordnance Air Blast (MOAB) on an Iranian island used by the IRGC.
+
+Iranian state media confirmed that former chief nuclear negotiator and senior security official Saeed Jalili was killed alongside members of his family during the strikes.
+
+In retaliation, the IRGC announced missile and drone counter-attacks aimed at US military bases and radar installations across Gulf states — including sites in Kuwait, Saudi Arabia, Qatar, and the United Arab Emirates — as well as locations in Israel, including defence facilities in Haifa, Palmachim, and the Tel Aviv region. Air-raid sirens sounded across Tel Aviv as Israel’s Home Front Command placed the country on precautionary alert.
+
+International fallout spread rapidly through aviation and diplomacy. Major carriers, including Air India and regional airlines, canceled, delayed, or rerouted services across affected airspace corridors. The UK Foreign Office temporarily evacuated remaining diplomatic staff from Iran, while British Prime Minister Andy Burnham convened emergency security talks urging diplomatic de-escalation.
+
+President Trump claimed full responsibility for the renewed offensive and warned of overwhelming retaliation against any further strikes on regional infrastructure or US personnel, even as incoming US congressional leaders prepare to challenge the White House’s wartime strategy.`,
+    category: 'world',
+    coverImage: NEWS_MEDIA.leadSummit,
+    coverCaption: 'Regional aviation, diplomacy, and energy routes face heightened alert following renewed strikes.',
+    authorName: 'BuzyIndia World Desk',
+    authorRole: 'International Affairs',
+    authorId: 'seed',
+    readTimeMinutes: 4,
+    status: 'published',
+    isTrending: true,
+    isFeatured: true,
+    publishedDateLabel: '02 Jan 2027',
+    createdAtMs: JAN_2_2027,
+    updatedAtMs: JAN_2_2027,
+    isSeedPreview: true,
+  },
+  {
+    id: 'fin-hormuz-oil-shock-india-response-jan-2027',
+    slug: 'strait-of-hormuz-oil-above-90-india-fuel-lpg-security-jan-2027',
+    title: 'Strait of Hormuz Risks Push Oil Past $90: How India Is Cushioning Crude, LPG & Rupee Impact',
+    excerpt:
+      'With global shipping strained through the Gulf choke point, New Delhi is leaning on 40+ crude suppliers, US LPG cargoes, bypass pipelines, and strategic reserves.',
+    content: `Renewed US-Israel-Iran military escalation has put global energy markets back on high alert, keeping the strategic Strait of Hormuz at the centre of supply-chain anxiety. Brent crude surged past $90 per barrel on supply-disruption fears, with energy analysts warning that a prolonged shipping blockade could test levels above $100.
+
+Commercial tanker traffic through the Strait of Hormuz — one of the world’s busiest chokepoints for seaborne oil and liquefied natural gas (LNG) — had already faced heightened disruption and asymmetric pressure throughout December. For India, which imports nearly 90% of its crude requirements and historically routed a major share of LPG and LNG cargoes through Hormuz, higher crude prices directly pressure the import bill, the rupee, inflation, and oil-marketing company margins.
+
+To insulate domestic fuel availability, New Delhi has accelerated a multi-layered energy security strategy:
+
+• Supply diversification: Broadening crude imports across more than 40 countries while expanding non-Hormuz alternatives.
+• Alternative LPG & LNG sourcing: Locking in alternative monthly shipments, including US-origin LPG and spot-market LNG cargoes, to offset Gulf deficits.
+• Bypass infrastructure: Accessing crude routed through regional pipelines that skirt Hormuz, such as Saudi Arabia’s East-West Pipeline to the Red Sea and the UAE’s Abu Dhabi Crude Oil Pipeline to Fujairah, subject to available capacity.
+• Reserves & domestic output: Drawing tactically on Strategic Petroleum Reserves (SPRs) and commercial storage while expanding domestic offshore exploration initiatives such as the Samudra Manthan programme through 2030–31.
+
+Indian markets and aviation desks are closely tracking both freight insurance costs and weekend diplomatic signals ahead of Monday’s trading open.`,
+    category: 'financial',
+    coverImage: NEWS_MEDIA.financialMarkets,
+    coverCaption: 'India’s diversified sourcing and reserves aim to soften global crude and shipping shocks.',
+    authorName: 'BuzyIndia Markets Desk',
+    authorRole: 'Energy & Macroeconomy',
+    authorId: 'seed',
+    readTimeMinutes: 3,
+    status: 'published',
+    isTrending: true,
+    isFeatured: false,
+    publishedDateLabel: '02 Jan 2027',
+    createdAtMs: JAN_2_2027 - 1 * HOUR,
+    updatedAtMs: JAN_2_2027 - 1 * HOUR,
+    isSeedPreview: true,
+  },
   // === 01 JAN 2027 FRESH EDITION (15 stories across all 11 desks) ===
   {
     id: 'fin-gst-december-2026-collection-2027',
@@ -141,7 +208,7 @@ Both announcements capped a busy transition from December 31 into January 1, set
     readTimeMinutes: 3,
     status: 'published',
     isTrending: true,
-    isFeatured: true,
+    isFeatured: false,
     publishedDateLabel: '01 Jan 2027',
     createdAtMs: JAN_1_2027,
     updatedAtMs: JAN_1_2027,
